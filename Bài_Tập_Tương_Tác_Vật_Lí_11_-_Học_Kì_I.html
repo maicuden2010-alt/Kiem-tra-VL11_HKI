@@ -1,0 +1,3373 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="showroom">
+  <title>Ôn Tập &amp; Kiểm Tra Học Kì I — Vật Lí 11 (Dao Động &amp; Sóng)</title>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page & Surfaces — Tech Blue EdTech Theme */
+      --background: #1d4ed8;
+      --background-deep: #1e3a8a;
+      --background-glow: #2563eb;
+      --surface: #ffffff;
+      --surface-container-low: #f8fafc;
+      --surface-container: #f1f5f9;
+      --surface-container-high: #e2e8f0;
+
+      /* Ink */
+      --on-surface: #0f172a;
+      --on-surface-variant: #475569;
+      --on-surface-muted: #64748b;
+      --on-background: #ffffff;
+      --on-background-muted: #dbeafe;
+
+      /* Borders & Rules */
+      --outline: #cbd5e1;
+      --outline-variant: #e2e8f0;
+
+      /* Primary & Semantic Tokens */
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --on-primary: #ffffff;
+      --primary-container: #eff6ff;
+      --primary-container-strong: #dbeafe;
+      --on-primary-container: #1e3a8a;
+
+      --positive: #15803d;
+      --positive-bg: #f0fdf4;
+      --positive-border: #86efac;
+      --on-positive: #ffffff;
+
+      --warning: #b45309;
+      --warning-bg: #fffbeb;
+      --warning-border: #fcd34d;
+
+      --error: #b91c1c;
+      --error-bg: #fef2f2;
+      --error-border: #fca5a5;
+      --on-error: #ffffff;
+
+      --focus: #3b82f6;
+
+      /* Oscilloscope & Dark Visuals inside Cards */
+      --scope-bg: #0f172a;
+      --scope-grid: #1e293b;
+      --scope-trace: #38bdf8;
+      --scope-accent: #fbbf24;
+      --fringe-bg: #090d16;
+      --fringe-glow: #ef4444;
+
+      /* Typography */
+      --font-headline: 'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-label: 'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'Cascadia Code', 'Consolas', 'Courier New', monospace;
+
+      --display-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.125rem);
+      --headline-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
+      --subhead-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.8125rem;
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      /* Radii & Shadows */
+      --radius-card: 16px;
+      --radius-inner: 12px;
+      --radius-pill: 9999px;
+      --shadow-card: 0 10px 30px -8px rgba(15, 23, 42, 0.22), 0 4px 12px -4px rgba(15, 23, 42, 0.1);
+      --shadow-soft: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --shadow-dock: 0 12px 36px rgba(15, 23, 42, 0.28);
+      --dock-bg: rgba(255, 255, 255, 0.88);
+      --dock-border: rgba(255, 255, 255, 0.65);
+      --hero-badge-bg: rgba(255, 255, 255, 0.16);
+      --ring-focus: 0 0 0 3px rgba(29, 78, 216, 0.16);
+      --ring-option-focus: rgba(59, 130, 246, 0.35);
+      --ring-selected: 0 0 0 2px rgba(29, 78, 216, 0.22);
+      --ring-correct: 0 0 0 2px rgba(21, 128, 61, 0.2);
+      --ring-wrong: 0 0 0 2px rgba(185, 28, 28, 0.2);
+      --backdrop-scrim: rgba(15, 23, 42, 0.56);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 140ms;
+      --dur-short: 240ms;
+      --dur-long: 400ms;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      color: var(--on-surface);
+      background: linear-gradient(165deg, var(--background-glow) 0%, var(--background) 42%, var(--background-deep) 100%);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      position: static !important;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    .app-shell {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-md) 7.5rem;
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .app-shell * {
+      min-width: 0;
+    }
+
+    /* Hero Header Card */
+    .hero-banner {
+      color: var(--on-background);
+      padding: var(--space-md) var(--space-xs) var(--space-xs);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-background-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.2rem 0.65rem;
+      border-radius: var(--radius-pill);
+      background: var(--hero-badge-bg);
+      color: var(--on-background);
+      font-weight: 600;
+      font-size: 0.75rem;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+    }
+
+    .hero-subtitle {
+      margin: 0;
+      color: var(--on-background-muted);
+      max-width: 68ch;
+      font-size: 0.95rem;
+    }
+
+    /* White Content Cards */
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      padding: var(--space-lg);
+    }
+
+    /* Student Info & Live Status Panel */
+    .control-panel {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .student-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.9fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .required-mark {
+      color: var(--error);
+    }
+
+    .text-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.625rem 0.875rem;
+      border: 1.5px solid var(--outline);
+      border-radius: var(--radius-inner);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .text-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: var(--surface);
+      box-shadow: var(--ring-focus);
+    }
+
+    .text-input.is-error {
+      border-color: var(--error);
+      background: var(--error-bg);
+    }
+
+    .field-error-msg {
+      font-size: 0.8125rem;
+      color: var(--error);
+      font-weight: 500;
+      min-height: 1.15em;
+    }
+
+    .timer-box {
+      min-height: 44px;
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius-inner);
+      background: var(--primary-container);
+      border: 1.5px solid var(--primary-container-strong);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      color: var(--on-primary-container);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      margin-bottom: 1.35rem;
+    }
+
+    .timer-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      display: block;
+      line-height: 1.1;
+    }
+
+    .timer-value {
+      font-family: var(--font-mono);
+      font-size: 1.125rem;
+      line-height: 1.1;
+    }
+
+    /* Progress Bar & Section Jump Pills */
+    .progress-wrap {
+      display: grid;
+      gap: var(--space-sm);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    .progress-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    .progress-stats strong {
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-container);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(90deg, var(--primary) 0%, var(--focus) 100%);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.4rem 0.8rem;
+      min-height: 36px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--outline);
+      background: var(--surface);
+      color: var(--on-surface);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .nav-pill:hover {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Formula Cheat-Sheet Toggle */
+    .formula-drawer {
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--radius-inner);
+      background: var(--surface-container-low);
+      overflow: hidden;
+    }
+
+    .formula-toggle {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.75rem 1rem;
+      border: 0;
+      background: transparent;
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .formula-toggle:hover {
+      background: var(--surface-container);
+    }
+
+    .formula-toggle-left {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      color: var(--primary);
+    }
+
+    .formula-body {
+      padding: 0 1rem 1rem;
+      display: none;
+      gap: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-md);
+    }
+
+    .formula-body.is-open {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+    }
+
+    .formula-group {
+      background: var(--surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--radius-inner);
+      padding: var(--space-md);
+      display: grid;
+      gap: 0.45rem;
+      align-content: start;
+    }
+
+    .formula-group h4 {
+      margin: 0 0 0.25rem;
+      font-size: 0.9rem;
+      color: var(--primary);
+    }
+
+    /* Math & Formulas Formatting (Pure HTML/CSS) */
+    .formula-box {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      padding: 0.35rem 0.75rem;
+      margin: 0.25rem 0;
+      border-radius: 8px;
+      background: var(--primary-container);
+      border: 1px solid var(--primary-container-strong);
+      color: var(--on-primary-container);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .math {
+      font-family: 'Cambria Math', 'Times New Roman', Georgia, serif;
+      font-size: 1.04em;
+      letter-spacing: 0.01em;
+    }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 0.18em;
+      font-size: 0.9em;
+      line-height: 1.15;
+    }
+
+    .frac .num {
+      padding: 0 0.25em 0.1em;
+      border-bottom: 1.4px solid currentColor;
+      text-align: center;
+    }
+
+    .frac .den {
+      padding: 0.1em 0.25em 0;
+      text-align: center;
+    }
+
+    .sqrt {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .sqrt-rad {
+      border-top: 1.4px solid currentColor;
+      padding: 0.05em 0.2em 0;
+      margin-left: 0.05em;
+    }
+
+    /* Alert / Status Banners */
+    .status-banner {
+      border-radius: var(--radius-card);
+      padding: var(--space-md) var(--space-lg);
+      display: none;
+      gap: var(--space-sm);
+      align-items: flex-start;
+      box-shadow: var(--shadow-card);
+    }
+
+    .status-banner.is-visible {
+      display: flex;
+    }
+
+    .status-banner.is-warning {
+      background: var(--warning-bg);
+      border: 1.5px solid var(--warning-border);
+      color: var(--warning);
+    }
+
+    .status-banner.is-error {
+      background: var(--error-bg);
+      border: 1.5px solid var(--error-border);
+      color: var(--error);
+    }
+
+    .status-banner-content {
+      flex: 1;
+      display: grid;
+      gap: 0.35rem;
+    }
+
+    .status-banner-title {
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .missing-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.25rem;
+    }
+
+    .missing-chip {
+      border: 1px solid var(--warning-border);
+      background: var(--surface);
+      color: var(--warning);
+      border-radius: var(--radius-pill);
+      padding: 0.2rem 0.6rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .missing-chip:hover {
+      background: var(--warning);
+      color: var(--on-primary);
+    }
+
+    /* Summary Result Card */
+    .result-summary-card {
+      display: none;
+      background: var(--surface);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      padding: var(--space-xl) var(--space-lg);
+      border-top: 6px solid var(--primary);
+      gap: var(--space-lg);
+    }
+
+    .result-summary-card.is-visible {
+      display: grid;
+    }
+
+    .result-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-lg);
+    }
+
+    .score-showcase {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .score-circle {
+      width: 96px;
+      height: 96px;
+      border-radius: var(--radius-pill);
+      background: var(--primary-container);
+      border: 4px solid var(--primary);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .score-number {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .score-max {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    .rank-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.35rem 0.9rem;
+      border-radius: var(--radius-pill);
+      font-weight: 700;
+      font-size: 0.9rem;
+      background: var(--primary-container);
+      color: var(--primary);
+    }
+
+    .rank-badge.rank-excellent,
+    .rank-badge.rank-good {
+      background: var(--positive-bg);
+      color: var(--positive);
+      border: 1px solid var(--positive-border);
+    }
+
+    .rank-badge.rank-fair {
+      background: var(--primary-container);
+      color: var(--primary);
+      border: 1px solid var(--primary-container-strong);
+    }
+
+    .rank-badge.rank-avg {
+      background: var(--warning-bg);
+      color: var(--warning);
+      border: 1px solid var(--warning-border);
+    }
+
+    .rank-badge.rank-weak {
+      background: var(--error-bg);
+      color: var(--error);
+      border: 1px solid var(--error-border);
+    }
+
+    .result-metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .metric-tile {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--radius-inner);
+      padding: var(--space-md);
+      display: grid;
+      gap: 0.2rem;
+    }
+
+    .metric-label {
+      font-size: 0.8rem;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+
+    .metric-value {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Section Containers */
+    .exam-section {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .section-header-card {
+      background: var(--surface);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      padding: var(--space-lg);
+      border-left: 6px solid var(--primary);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: var(--headline-size);
+      font-weight: 800;
+      color: var(--on-surface);
+    }
+
+    .section-desc {
+      margin: 0.25rem 0 0;
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+    }
+
+    .section-points-pill {
+      padding: 0.35rem 0.85rem;
+      border-radius: var(--radius-pill);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+
+    /* Question Cards */
+    .question-card {
+      background: var(--surface);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      padding: var(--space-lg);
+      border: 2px solid transparent;
+      display: grid;
+      gap: var(--space-md);
+      transition: border-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+      scroll-margin-top: 1.25rem;
+    }
+
+    .question-card.is-unanswered-warn {
+      border-color: var(--warning-border);
+      background: var(--warning-bg);
+    }
+
+    .question-card.is-correct {
+      border-color: var(--positive-border);
+    }
+
+    .question-card.is-incorrect {
+      border-color: var(--error-border);
+    }
+
+    .question-card.is-partial {
+      border-color: var(--warning-border);
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .q-badge-group {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .q-number {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.25rem 0.7rem;
+      border-radius: var(--radius-pill);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 700;
+      font-size: 0.8125rem;
+    }
+
+    .q-topic {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      background: var(--surface-container);
+      padding: 0.2rem 0.65rem;
+      border-radius: var(--radius-pill);
+    }
+
+    .q-status-tag {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: var(--radius-pill);
+      display: none;
+    }
+
+    .q-status-tag.show {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .q-status-tag.correct {
+      background: var(--positive-bg);
+      color: var(--positive);
+      border: 1px solid var(--positive-border);
+    }
+
+    .q-status-tag.incorrect {
+      background: var(--error-bg);
+      color: var(--error);
+      border: 1px solid var(--error-border);
+    }
+
+    .q-status-tag.warn {
+      background: var(--warning-bg);
+      color: var(--warning);
+      border: 1px solid var(--warning-border);
+    }
+
+    .q-stem {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      line-height: 1.65;
+    }
+
+    /* Visual Figures / Tables inside Questions */
+    .figure-box {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--radius-inner);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      justify-items: center;
+    }
+
+    .figure-box svg {
+      width: 100%;
+      max-width: 560px;
+      height: auto;
+      display: block;
+    }
+
+    .figure-caption {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      font-weight: 500;
+      text-align: center;
+    }
+
+    .data-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--radius-inner);
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      background: var(--surface);
+    }
+
+    .data-table th, .data-table td {
+      padding: 0.65rem 0.9rem;
+      border-bottom: 1px solid var(--outline-variant);
+      text-align: left;
+    }
+
+    .data-table th {
+      background: var(--surface-container);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .data-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .data-table.centered td, .data-table.centered th {
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Selectable Option Cards (Part 1) */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: 0.75rem;
+    }
+
+    .option-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-height: 52px;
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-inner);
+      border: 1.5px solid var(--outline);
+      background: var(--surface);
+      cursor: pointer;
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+      user-select: none;
+    }
+
+    .option-card:hover:not(.is-locked) {
+      border-color: var(--primary);
+      background: var(--primary-container);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .option-card input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+      pointer-events: none;
+    }
+
+    .option-card:focus-within {
+      outline: 3px solid var(--ring-option-focus);
+      outline-offset: 2px;
+    }
+
+    .option-letter {
+      width: 30px;
+      height: 30px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.875rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .option-text {
+      flex: 1;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+    }
+
+    .option-card.is-selected {
+      border-color: var(--primary);
+      background: var(--primary-container);
+      box-shadow: var(--ring-selected);
+    }
+
+    .option-card.is-selected .option-letter {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .option-card.is-locked {
+      cursor: default;
+    }
+
+    .option-card.eval-correct {
+      border-color: var(--positive);
+      background: var(--positive-bg);
+      box-shadow: var(--ring-correct);
+    }
+
+    .option-card.eval-correct .option-letter {
+      background: var(--positive);
+      color: var(--on-positive);
+    }
+
+    .option-card.eval-wrong {
+      border-color: var(--error);
+      background: var(--error-bg);
+      box-shadow: var(--ring-wrong);
+    }
+
+    .option-card.eval-wrong .option-letter {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Part 2: True / False Statement Rows */
+    .tf-list {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .tf-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-inner);
+      border: 1.5px solid var(--outline-variant);
+      background: var(--surface-container-low);
+    }
+
+    .tf-row.is-warn {
+      border-color: var(--warning-border);
+      background: var(--warning-bg);
+    }
+
+    .tf-row.eval-correct {
+      border-color: var(--positive-border);
+      background: var(--positive-bg);
+    }
+
+    .tf-row.eval-wrong {
+      border-color: var(--error-border);
+      background: var(--error-bg);
+    }
+
+    .tf-statement {
+      font-size: 0.95rem;
+      color: var(--on-surface);
+    }
+
+    .tf-statement strong {
+      color: var(--primary);
+      margin-right: 0.25rem;
+    }
+
+    .tf-controls {
+      display: inline-flex;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    .tf-pill {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 76px;
+      min-height: 44px;
+      padding: 0.45rem 0.9rem;
+      border-radius: var(--radius-inner);
+      border: 1.5px solid var(--outline);
+      background: var(--surface);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+      user-select: none;
+    }
+
+    .tf-pill input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+      pointer-events: none;
+    }
+
+    .tf-pill:hover:not(.is-locked) {
+      border-color: var(--primary);
+      background: var(--primary-container);
+    }
+
+    .tf-pill.is-selected {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--ring-selected);
+    }
+
+    .tf-pill.eval-correct {
+      border-color: var(--positive);
+      background: var(--positive);
+      color: var(--on-positive);
+    }
+
+    .tf-pill.eval-wrong {
+      border-color: var(--error);
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    .tf-pill.is-locked {
+      cursor: default;
+    }
+
+    /* Part 3: Short Answer Inputs */
+    .short-answer-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-md);
+    }
+
+    .short-input-wrap {
+      flex: 1;
+      min-width: 220px;
+      max-width: 340px;
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .short-unit-pill {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      padding: 0.5rem 0.9rem;
+      border-radius: var(--radius-inner);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .short-input.eval-correct {
+      border-color: var(--positive);
+      background: var(--positive-bg);
+      color: var(--positive);
+      font-weight: 700;
+    }
+
+    .short-input.eval-wrong {
+      border-color: var(--error);
+      background: var(--error-bg);
+      color: var(--error);
+      font-weight: 700;
+    }
+
+    /* Feedback / Explanation Box */
+    .explanation-box {
+      display: none;
+      border-radius: var(--radius-inner);
+      padding: 0.9rem 1rem;
+      font-size: 0.92rem;
+      line-height: 1.6;
+      gap: 0.35rem;
+    }
+
+    .explanation-box.is-visible {
+      display: grid;
+    }
+
+    .explanation-box.is-correct {
+      background: var(--positive-bg);
+      border: 1px solid var(--positive-border);
+      color: var(--on-surface);
+    }
+
+    .explanation-box.is-incorrect {
+      background: var(--error-bg);
+      border: 1px solid var(--error-border);
+      color: var(--on-surface);
+    }
+
+    .explanation-box.is-partial {
+      background: var(--warning-bg);
+      border: 1px solid var(--warning-border);
+      color: var(--on-surface);
+    }
+
+    .explanation-title {
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .explanation-box.is-correct .explanation-title {
+      color: var(--positive);
+    }
+
+    .explanation-box.is-incorrect .explanation-title {
+      color: var(--error);
+    }
+
+    .explanation-box.is-partial .explanation-title {
+      color: var(--warning);
+    }
+
+    /* Floating Bottom Navigation Dock */
+    .floating-dock {
+      position: fixed;
+      left: 50%;
+      bottom: 14px;
+      transform: translateX(-50%);
+      width: min(940px, calc(100% - 24px));
+      z-index: 40;
+      background: var(--dock-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--dock-border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-dock);
+      padding: 0.65rem 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+
+    .dock-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      padding-left: 0.25rem;
+    }
+
+    .dock-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: var(--radius-pill);
+      background: var(--primary);
+    }
+
+    .dock-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-height: 44px;
+      padding: 0.55rem 1.05rem;
+      border-radius: var(--radius-inner);
+      border: 1.5px solid transparent;
+      font-size: 0.875rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), opacity var(--dur-micro) var(--ease-out);
+      white-space: nowrap;
+    }
+
+    .btn:focus-visible, .nav-pill:focus-visible, .formula-toggle:focus-visible, .missing-chip:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-amber {
+      background: var(--warning-bg);
+      color: var(--warning);
+      border-color: var(--warning-border);
+    }
+
+    .btn-amber:hover:not(:disabled) {
+      background: var(--warning-border);
+      color: var(--on-surface);
+    }
+
+    .btn-secondary {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+
+    .btn-success {
+      background: var(--positive);
+      color: var(--on-positive);
+    }
+
+    .btn-success:hover:not(:disabled) {
+      filter: brightness(0.92);
+    }
+
+    /* Inline Confirmation Dialog Overlay (No window.confirm!) */
+    .dialog-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: var(--backdrop-scrim);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: none;
+      place-items: center;
+      padding: var(--space-md);
+    }
+
+    .dialog-backdrop.is-open {
+      display: grid;
+    }
+
+    .dialog-card {
+      width: min(440px, 100%);
+      background: var(--surface);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-dock);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .dialog-title {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--on-surface);
+    }
+
+    .dialog-desc {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+
+    .dialog-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: var(--space-sm);
+    }
+
+    /* Footer Source Attribution */
+    .page-footer {
+      color: var(--on-background-muted);
+      font-size: 0.8125rem;
+      text-align: center;
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    @media (max-width: 720px) {
+      .student-grid {
+        grid-template-columns: 1fr;
+      }
+      .timer-box {
+        margin-bottom: 0;
+        justify-self: start;
+      }
+      .tf-row {
+        grid-template-columns: 1fr;
+      }
+      .tf-controls {
+        justify-content: flex-start;
+      }
+      .floating-dock {
+        padding: 0.55rem 0.65rem;
+      }
+      .dock-status {
+        display: none;
+      }
+      .dock-actions {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .btn {
+        flex: 1 1 auto;
+        padding: 0.5rem 0.65rem;
+        font-size: 0.8125rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .app-shell {
+        padding: var(--space-md) var(--space-sm) 8.5rem;
+      }
+      .card, .question-card, .section-header-card {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app-shell">
+    <!-- Hero Header -->
+    <header class="hero-banner">
+      <div class="hero-eyebrow">
+        <span class="hero-badge">VẬT LÍ 11 • HỌC KÌ I</span>
+        <span>Chủ đề: Dao động cơ &amp; Sóng cơ – Sóng điện từ</span>
+      </div>
+      <h1 class="hero-title">Học liệu số &amp; Đề ôn tập tổng hợp Học kì I — Vật Lí 11</h1>
+      <p class="hero-subtitle">
+        Hệ thống câu hỏi bám sát chương trình và cấu trúc đánh giá 3 phần (thang điểm 10):
+        18 câu trắc nghiệm nhiều lựa chọn (4,5 đ) • 4 câu Đúng/Sai bẫy kiến thức (4,0 đ) • 6 câu trả lời ngắn thực nghiệm (1,5 đ).
+      </p>
+    </header>
+
+    <!-- Student Information & Live Progress -->
+    <section class="card control-panel" aria-label="Thông tin học sinh và tiến độ">
+      <div class="student-grid">
+        <div class="field-group">
+          <label class="field-label" for="student-name">
+            Họ và tên học sinh <span class="required-mark">*</span>
+          </label>
+          <input
+            type="text"
+            id="student-name"
+            class="text-input"
+            placeholder="Ví dụ: Nguyễn Minh Anh"
+            autocomplete="name"
+            oninput="handleStudentInfoChange()"
+          >
+          <div class="field-error-msg" id="error-name" aria-live="polite"></div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="student-class">
+            Lớp <span class="required-mark">*</span>
+          </label>
+          <input
+            type="text"
+            id="student-class"
+            class="text-input"
+            placeholder="Ví dụ: 11A1"
+            oninput="handleStudentInfoChange()"
+          >
+          <div class="field-error-msg" id="error-class" aria-live="polite"></div>
+        </div>
+
+        <div class="timer-box" aria-live="off" title="Thời gian làm bài">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="13" r="8"></circle>
+            <path d="M12 9v4l2.5 2.5"></path>
+            <path d="M5 3L2 6"></path>
+            <path d="M22 6l-3-3"></path>
+          </svg>
+          <div>
+            <span class="timer-label">Thời gian</span>
+            <span class="timer-value" id="timer-display">00:00</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-header">
+          <span class="progress-stats">
+            Tiến độ hoàn thành: <strong id="progress-count">0/28 câu</strong> (<strong id="progress-percent">0%</strong>)
+          </span>
+          <span>Thang điểm: <strong>10,0 điểm</strong> (làm tròn 1 chữ số thập phân)</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-role">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+
+        <div class="quick-nav">
+          <div class="nav-pills">
+            <a class="nav-pill" href="#section-1">Phần 1 (18 câu)</a>
+            <a class="nav-pill" href="#section-2">Phần 2 (4 câu Đ/S)</a>
+            <a class="nav-pill" href="#section-3">Phần 3 (6 câu ngắn)</a>
+          </div>
+          <span style="font-size: 0.8125rem; color: var(--on-surface-variant);">
+            Quy ước: dùng dấu phẩy (,) hoặc dấu chấm (.) cho số thập phân
+          </span>
+        </div>
+      </div>
+
+      <!-- Quick Formula Reference -->
+      <div class="formula-drawer">
+        <button type="button" class="formula-toggle" id="formula-toggle-btn" aria-expanded="false" onclick="toggleFormulaDrawer()">
+          <span class="formula-toggle-left">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
+            </svg>
+            Bảng tóm tắt công thức trọng tâm Chương 1 &amp; Chương 2
+          </span>
+          <span id="formula-toggle-text" style="font-size: 0.8125rem; color: var(--on-surface-variant);">Mở xem</span>
+        </button>
+        <div class="formula-body" id="formula-drawer-body">
+          <div class="formula-group">
+            <h4>Chương 1: Dao động điều hòa</h4>
+            <div><span class="formula-box"><span class="math">x = A cos(ωt + φ)</span></span></div>
+            <div><span class="formula-box"><span class="math">v = −ωA sin(ωt + φ)</span> ; <span class="math">v<sub>max</sub> = ωA</span></span></div>
+            <div><span class="formula-box"><span class="math">a = −ω<sup>2</sup>x</span> ; <span class="math">a<sub>max</sub> = ω<sup>2</sup>A</span></span></div>
+            <div><span class="formula-box"><span class="math">ω = <span class="frac"><span class="num">2π</span><span class="den">T</span></span> = 2πf</span></span></div>
+            <div><span class="formula-box"><span class="math">W = <span class="frac"><span class="num">1</span><span class="den">2</span></span>mv<sub>max</sub><sup>2</sup> = <span class="frac"><span class="num">1</span><span class="den">2</span></span>mω<sup>2</sup>A<sup>2</sup></span></span></div>
+            <div><span class="formula-box">Con lắc lò xo: <span class="math">f<sub>0</sub> = <span class="frac"><span class="num">1</span><span class="den">2π</span></span><span class="sqrt">√<span class="sqrt-rad"><span class="frac"><span class="num">k</span><span class="den">m</span></span></span></span></span></span></div>
+            <div><span class="formula-box">Con lắc đơn: <span class="math">f<sub>0</sub> = <span class="frac"><span class="num">1</span><span class="den">2π</span></span><span class="sqrt">√<span class="sqrt-rad"><span class="frac"><span class="num">g</span><span class="den">ℓ</span></span></span></span></span></span></div>
+          </div>
+          <div class="formula-group">
+            <h4>Chương 2: Sóng cơ &amp; Sóng điện từ</h4>
+            <div><span class="formula-box">Bước sóng: <span class="math">λ = v·T = <span class="frac"><span class="num">v</span><span class="den">f</span></span></span></span></div>
+            <div><span class="formula-box">Sóng điện từ (chân không): <span class="math">c = 3·10<sup>8</sup> m/s = λ·f</span></span></div>
+            <div><span class="formula-box">Cực đại (2 nguồn cùng pha): <span class="math">d<sub>2</sub> − d<sub>1</sub> = kλ</span></span></div>
+            <div><span class="formula-box">Cực tiểu (2 nguồn cùng pha): <span class="math">d<sub>2</sub> − d<sub>1</sub> = (k + 0,5)λ</span></span></div>
+            <div><span class="formula-box">Khoảng vân Y-âng: <span class="math">i = <span class="frac"><span class="num">λD</span><span class="den">a</span></span></span></span></div>
+            <div><span class="formula-box">Vị trí vân sáng bậc k: <span class="math">x<sub>k</sub> = k·i = k<span class="frac"><span class="num">λD</span><span class="den">a</span></span></span></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Validation / Progress Check Banner -->
+    <div class="status-banner" id="status-banner" role="status" aria-live="polite">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0; margin-top: 2px;">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="12" y1="8" x2="12" y2="12"></line>
+        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+      </svg>
+      <div class="status-banner-content" id="status-banner-content"></div>
+    </div>
+
+    <!-- Result Summary Card (Shown after submit) -->
+    <section class="result-summary-card" id="result-summary" aria-label="Kết quả bài làm">
+      <div class="result-top">
+        <div class="score-showcase">
+          <div class="score-circle">
+            <div>
+              <div class="score-number" id="res-total-score">0,0</div>
+              <div class="score-max">/ 10,0 đ</div>
+            </div>
+          </div>
+          <div>
+            <div style="font-size: 0.85rem; color: var(--on-surface-variant); font-weight: 600;">KẾT QUẢ ĐÁNH GIÁ HỌC LỰC</div>
+            <h2 style="margin: 0.2rem 0 0.4rem; font-size: 1.35rem;" id="res-student-line">Học sinh</h2>
+            <span class="rank-badge" id="res-rank-badge">Xếp loại</span>
+          </div>
+        </div>
+        <div style="text-align: left; font-size: 0.9rem; color: var(--on-surface-variant);">
+          <div>Thời gian hoàn thành: <strong id="res-time" style="color: var(--on-surface);">00:00</strong></div>
+          <div>Nộp lúc: <strong id="res-timestamp" style="color: var(--on-surface);">—</strong></div>
+        </div>
+      </div>
+
+      <div class="result-metrics">
+        <div class="metric-tile">
+          <span class="metric-label">Phần 1 (Trắc nghiệm 1 lựa chọn)</span>
+          <span class="metric-value" id="res-p1-stat">0/18 câu (0,00 đ)</span>
+        </div>
+        <div class="metric-tile">
+          <span class="metric-label">Phần 2 (Đúng / Sai — 16 ý)</span>
+          <span class="metric-value" id="res-p2-stat">0/16 ý (0,00 đ)</span>
+        </div>
+        <div class="metric-tile">
+          <span class="metric-label">Phần 3 (Trả lời ngắn)</span>
+          <span class="metric-value" id="res-p3-stat">0/6 câu (0,00 đ)</span>
+        </div>
+        <div class="metric-tile">
+          <span class="metric-label">Tổng số câu đạt điểm tối đa</span>
+          <span class="metric-value" id="res-full-correct">0/28 câu</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1 -->
+    <section class="exam-section" id="section-1">
+      <div class="section-header-card">
+        <div>
+          <h2 class="section-title">Phần 1. Trắc nghiệm nhiều lựa chọn</h2>
+          <p class="section-desc">Chọn 1 phương án đúng nhất cho mỗi câu hỏi (Câu 1–9: Chương 1 Dao động; Câu 10–18: Chương 2 Sóng).</p>
+        </div>
+        <span class="section-points-pill">18 câu × 0,25 = 4,5 điểm</span>
+      </div>
+      <div id="part1-container" class="exam-section"></div>
+    </section>
+
+    <!-- SECTION 2 -->
+    <section class="exam-section" id="section-2">
+      <div class="section-header-card">
+        <div>
+          <h2 class="section-title">Phần 2. Trắc nghiệm Đúng / Sai</h2>
+          <p class="section-desc">Trong mỗi ý a), b), c), d) ở mỗi câu, chọn Đúng hoặc Sai. Thang điểm chuẩn: đúng 1 ý (0,1đ), 2 ý (0,25đ), 3 ý (0,5đ), 4 ý (1,0đ).</p>
+        </div>
+        <span class="section-points-pill">4 câu × 1,0 = 4,0 điểm</span>
+      </div>
+      <div id="part2-container" class="exam-section"></div>
+    </section>
+
+    <!-- SECTION 3 -->
+    <section class="exam-section" id="section-3">
+      <div class="section-header-card">
+        <div>
+          <h2 class="section-title">Phần 3. Câu trả lời ngắn &amp; Tình huống thực tế</h2>
+          <p class="section-desc">Đọc số liệu từ đồ thị, bảng thực nghiệm hoặc hình vẽ mô phỏng, tính toán và nhập giá trị số vào ô trả lời.</p>
+        </div>
+        <span class="section-points-pill">6 câu × 0,25 = 1,5 điểm</span>
+      </div>
+      <div id="part3-container" class="exam-section"></div>
+    </section>
+
+    <footer class="page-footer">
+      Nguồn học liệu: Hệ thống câu hỏi ôn tập Học kì I &amp; Đề kiểm tra Học kì I Vật lí 11 (Năm học 2026 – 2027) — Biên soạn chạy offline độc lập.
+    </footer>
+  </main>
+
+  <!-- Floating Bottom Action Dock -->
+  <nav class="floating-dock" aria-label="Thanh công cụ làm bài">
+    <div class="dock-status">
+      <span class="dock-dot" aria-hidden="true"></span>
+      <span id="dock-progress-text">Đã làm 0/28 câu</span>
+    </div>
+    <div class="dock-actions">
+      <button type="button" class="btn btn-amber" id="btn-check" onclick="checkProgress()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 11l3 3L22 4"></path>
+          <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+        </svg>
+        Kiểm tra tiến độ
+      </button>
+
+      <button type="button" class="btn btn-primary" id="btn-submit" onclick="submitQuiz()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+        Nộp bài
+      </button>
+
+      <button type="button" class="btn btn-secondary" id="btn-reset" onclick="requestReset()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+          <path d="M3 3v5h5"></path>
+        </svg>
+        Làm lại
+      </button>
+
+      <button type="button" class="btn btn-success" id="btn-export" onclick="exportResultTxt()" disabled>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+        Lưu kết quả (.txt)
+      </button>
+    </div>
+  </nav>
+
+  <!-- Inline Reset Confirmation Dialog -->
+  <div class="dialog-backdrop" id="reset-dialog" role="dialog" aria-modal="true" aria-labelledby="reset-dialog-title">
+    <div class="dialog-card">
+      <h3 class="dialog-title" id="reset-dialog-title">Xác nhận làm lại bài?</h3>
+      <p class="dialog-desc" id="reset-dialog-desc">
+        Toàn bộ đáp án đã chọn, điểm số hiện tại và đồng hồ đếm thời gian sẽ được đặt lại về trạng thái ban đầu.
+      </p>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-secondary" onclick="closeResetDialog()">Hủy bỏ</button>
+        <button type="button" class="btn btn-primary" onclick="confirmReset()">Đồng ý làm lại</button>
+      </div>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // DATA: 100% Grounded in Source Documents (Vật Lí 11 HKI - Dao động & Sóng)
+    // =========================================================================
+
+    const PART1_QUESTIONS = [
+      {
+        id: 'p1_1',
+        num: 1,
+        topic: `Chương 1 • Dao động điều hòa`,
+        stem: `Một vật nhỏ dao động điều hòa trên trục Ox theo phương trình <span class="formula-box"><span class="math">x = A cos(ωt + φ)</span></span>. Vận tốc của vật có biểu thức là`,
+        options: [
+          `<span class="math">v = ωA cos(ωt + φ)</span>`,
+          `<span class="math">v = −ωA sin(ωt + φ)</span>`,
+          `<span class="math">v = −ωA cos(ωt + φ)</span>`,
+          `<span class="math">v = −A sin(ωt + φ)</span>`
+        ],
+        correct: 1,
+        explanation: `Vận tốc là đạo hàm bậc nhất của li độ theo thời gian: <span class="math">v = x'(t) = −ωA sin(ωt + φ)</span>.`
+      },
+      {
+        id: 'p1_2',
+        num: 2,
+        topic: `Chương 1 • Phương trình dao động`,
+        stem: `Một vật dao động điều hòa theo phương trình <span class="formula-box"><span class="math">x = 5 cos(4πt + <span class="frac"><span class="num">π</span><span class="den">4</span></span>)</span> cm</span> (<span class="math">t</span> tính bằng s). Biên độ và chu kì của dao động lần lượt là`,
+        options: [
+          `5 cm; 2 s`,
+          `4π cm; 5 s`,
+          `5 cm; 0,5 s`,
+          `<span class="frac"><span class="num">π</span><span class="den">4</span></span> cm; 0,5 s`
+        ],
+        correct: 2,
+        explanation: `Từ phương trình chuẩn <span class="math">x = A cos(ωt + φ)</span>, ta có biên độ <span class="math">A = 5 cm</span> và tần số góc <span class="math">ω = 4π rad/s</span>. Suy ra chu kì <span class="math">T = <span class="frac"><span class="num">2π</span><span class="den">ω</span></span> = <span class="frac"><span class="num">2π</span><span class="den">4π</span></span> = 0,5 s</span>.`
+      },
+      {
+        id: 'p1_3',
+        num: 3,
+        topic: `Chương 1 • Phương trình dao động`,
+        stem: `Một vật dao động điều hòa theo phương trình <span class="formula-box"><span class="math">x = 4 cos(πt − <span class="frac"><span class="num">π</span><span class="den">2</span></span>)</span> cm</span> (<span class="math">t</span> tính bằng s). Pha ban đầu và tần số của dao động lần lượt là`,
+        options: [
+          `π rad; 0,5 Hz`,
+          `<span class="math">−<span class="frac"><span class="num">π</span><span class="den">2</span></span> rad; 0,5 Hz</span>`,
+          `<span class="math">−<span class="frac"><span class="num">π</span><span class="den">2</span></span> rad; 2 Hz</span>`,
+          `4 rad; π Hz`
+        ],
+        correct: 1,
+        explanation: `Pha ban đầu đọc trực tiếp từ phương trình là <span class="math">φ = −<span class="frac"><span class="num">π</span><span class="den">2</span></span> rad</span>. Tần số góc <span class="math">ω = π rad/s</span> ⇒ tần số <span class="math">f = <span class="frac"><span class="num">ω</span><span class="den">2π</span></span> = <span class="frac"><span class="num">π</span><span class="den">2π</span></span> = 0,5 Hz</span>.`
+      },
+      {
+        id: 'p1_4',
+        num: 4,
+        topic: `Chương 1 • Gia tốc cực đại`,
+        stem: `Một chất điểm dao động điều hòa với tần số <span class="math">4 Hz</span> và biên độ <span class="math">10 cm</span>. Gia tốc cực đại của chất điểm là`,
+        options: [
+          `2,5 m/s<sup>2</sup>`,
+          `25 m/s<sup>2</sup>`,
+          `63,1 m/s<sup>2</sup>`,
+          `6,31 m/s<sup>2</sup>`
+        ],
+        correct: 2,
+        explanation: `Đổi <span class="math">A = 10 cm = 0,1 m</span>; <span class="math">ω = 2πf = 8π rad/s</span>. Gia tốc cực đại <span class="math">a<sub>max</sub> = ω<sup>2</sup>A = (8π)<sup>2</sup> · 0,1 = 6,4π<sup>2</sup> ≈ 63,1 m/s<sup>2</sup></span>.`
+      },
+      {
+        id: 'p1_5',
+        num: 5,
+        topic: `Chương 1 • Vận tốc & Gia tốc`,
+        stem: `Khẳng định nào dưới đây là <strong>đúng</strong> khi nói về chuyển động của một vật dao động điều hòa?`,
+        options: [
+          `Khi vật ở vị trí biên, vận tốc của nó cực đại.`,
+          `Khi vật ở vị trí cân bằng, gia tốc của nó cực đại.`,
+          `Khi vật ở vị trí biên, gia tốc của nó bằng không.`,
+          `Khi vật ở vị trí cân bằng, tốc độ của nó cực đại.`
+        ],
+        correct: 3,
+        explanation: `Tại vị trí cân bằng (<span class="math">x = 0</span>), vật có tốc độ cực đại <span class="math">v<sub>max</sub> = ωA</span> và gia tốc bằng 0. Tại vị trí biên (<span class="math">x = ±A</span>), vận tốc bằng 0 còn độ lớn gia tốc cực đại.`
+      },
+      {
+        id: 'p1_6',
+        num: 6,
+        topic: `Chương 1 • Quan hệ pha`,
+        stem: `Trong dao động điều hòa, gia tốc của vật biến thiên điều hòa theo thời gian và`,
+        options: [
+          `cùng pha với li độ.`,
+          `sớm pha <span class="frac"><span class="num">π</span><span class="den">2</span></span> so với li độ.`,
+          `trễ pha <span class="frac"><span class="num">π</span><span class="den">2</span></span> so với li độ.`,
+          `ngược pha với li độ.`
+        ],
+        correct: 3,
+        explanation: `Vì <span class="math">a = −ω<sup>2</sup>x = ω<sup>2</sup>A cos(ωt + φ + π)</span>, gia tốc luôn ngược pha (lệch pha <span class="math">π</span>) so với li độ <span class="math">x</span>.`
+      },
+      {
+        id: 'p1_7',
+        num: 7,
+        topic: `Chương 1 • Các loại dao động`,
+        stem: `Quả lắc của một chiếc đồng hồ treo tường dao động với biên độ không đổi nhờ pin cung cấp năng lượng bù lại đúng phần năng lượng bị mất sau mỗi chu kì. Dao động của quả lắc là`,
+        options: [
+          `dao động tắt dần.`,
+          `dao động cưỡng bức.`,
+          `dao động duy trì.`,
+          `dao động tự do không ma sát.`
+        ],
+        correct: 2,
+        explanation: `Dao động duy trì được giữ nguyên biên độ và chu kì riêng bằng cách bổ sung năng lượng đúng bằng phần tiêu hao sau mỗi chu kì (như cơ chế quả lắc đồng hồ).`
+      },
+      {
+        id: 'p1_8',
+        num: 8,
+        topic: `Chương 1 • Hiện tượng cộng hưởng`,
+        stem: `Hiện tượng cộng hưởng gây hại trong trường hợp nào sau đây?`,
+        options: [
+          `Hộp đàn ghi-ta khuếch đại âm thanh phát ra từ dây đàn.`,
+          `Đẩy xích đu đúng nhịp để xích đu lên cao dần.`,
+          `Bộ phận giảm xóc làm tắt nhanh dao động của khung xe máy.`,
+          `Cây cầu rung lắc mạnh, có thể bị gãy khi đoàn quân bước đều qua cầu.`
+        ],
+        correct: 3,
+        explanation: `Khi tần số bước chân đều của đoàn quân trùng với tần số dao động riêng của cây cầu, cộng hưởng cơ làm biên độ dao động của cầu tăng đột ngột và có thể gây gãy, sập cầu.`
+      },
+      {
+        id: 'p1_9',
+        num: 9,
+        topic: `Chương 1 • Cộng hưởng con lắc lò xo`,
+        stem: `Con lắc lò xo gồm vật nặng khối lượng <span class="math">250 g</span> và lò xo có độ cứng <span class="math">40 N/m</span>, chịu tác dụng của ngoại lực cưỡng bức tuần hoàn có biên độ không đổi, tần số <span class="math">f</span> thay đổi được. Sự phụ thuộc của biên độ <span class="math">A</span> vào <span class="math">f</span> được biểu diễn như hình bên. Lấy <span class="math">π<sup>2</sup> = 10</span>. Giá trị của <span class="math">f<sub>0</sub></span> là`,
+        figureSvg: `
+          <svg viewBox="0 0 360 190" role="img" aria-label="Đồ thị cộng hưởng biên độ A theo tần số f">
+            <line x1="48" y1="160" x2="336" y2="160" stroke="var(--on-surface)" stroke-width="2"/>
+            <line x1="48" y1="160" x2="48" y2="16" stroke="var(--on-surface)" stroke-width="2"/>
+            <polygon points="336,160 328,155 328,165" fill="var(--on-surface)"/>
+            <polygon points="48,16 43,24 53,24" fill="var(--on-surface)"/>
+            <text x="336" y="176" font-size="13" font-weight="700" fill="var(--on-surface)" text-anchor="end">f (Hz)</text>
+            <text x="36" y="24" font-size="13" font-weight="700" fill="var(--on-surface)" text-anchor="end">A</text>
+            <path d="M 62 146 Q 130 140 160 95 T 188 32 T 216 95 Q 246 140 315 148" fill="none" stroke="var(--primary)" stroke-width="3" stroke-linecap="round"/>
+            <line x1="188" y1="32" x2="188" y2="160" stroke="var(--error)" stroke-width="1.8" stroke-dasharray="5 4"/>
+            <circle cx="188" cy="32" r="4.5" fill="var(--error)"/>
+            <text x="188" y="178" font-size="13" font-weight="800" fill="var(--error)" text-anchor="middle">f₀</text>
+            <text x="38" y="175" font-size="12" fill="var(--on-surface-variant)">0</text>
+          </svg>
+        `,
+        figureCaption: `Đồ thị sự phụ thuộc của biên độ cưỡng bức A vào tần số f của ngoại lực`,
+        options: [
+          `2 Hz`,
+          `0,5 Hz`,
+          `4 Hz`,
+          `12,6 Hz`
+        ],
+        correct: 0,
+        explanation: `Biên độ đạt cực đại (cộng hưởng) khi <span class="math">f = f<sub>0</sub></span> với <span class="math">f<sub>0</sub> = <span class="frac"><span class="num">1</span><span class="den">2π</span></span><span class="sqrt">√<span class="sqrt-rad"><span class="frac"><span class="num">k</span><span class="den">m</span></span></span></span> = <span class="frac"><span class="num">1</span><span class="den">2π</span></span><span class="sqrt">√<span class="sqrt-rad"><span class="frac"><span class="num">40</span><span class="den">0,25</span></span></span></span> = <span class="frac"><span class="num">4√10</span><span class="den">2π</span></span> = 2 Hz</span> (do <span class="math">π<sup>2</sup> = 10 ⇒ √10 = π</span>).`
+      },
+      {
+        id: 'p1_10',
+        num: 10,
+        topic: `Chương 2 • Khái niệm bước sóng`,
+        stem: `Khoảng cách giữa hai điểm gần nhất trên cùng một phương truyền sóng dao động cùng pha được gọi là`,
+        options: [
+          `bước sóng.`,
+          `tần số sóng.`,
+          `biên độ sóng.`,
+          `chu kì sóng.`
+        ],
+        correct: 0,
+        explanation: `Bước sóng <span class="math">λ</span> là khoảng cách giữa hai điểm gần nhất trên cùng một phương truyền sóng dao động cùng pha.`
+      },
+      {
+        id: 'p1_11',
+        num: 11,
+        topic: `Chương 2 • Độ lệch pha & Bước sóng`,
+        stem: `Một sóng hình sin lan truyền trên trục Ox. Trên phương truyền sóng, khoảng cách ngắn nhất giữa hai điểm mà các phần tử của môi trường tại điểm đó dao động ngược pha nhau là <span class="math">0,4 m</span>. Bước sóng của sóng này là`,
+        options: [
+          `0,4 m`,
+          `0,8 m`,
+          `0,4 cm`,
+          `0,8 cm`
+        ],
+        correct: 1,
+        explanation: `Khoảng cách ngắn nhất giữa hai điểm dao động ngược pha trên phương truyền sóng bằng nửa bước sóng: <span class="math"><span class="frac"><span class="num">λ</span><span class="den">2</span></span> = 0,4 m ⇒ λ = 0,8 m</span>.`
+      },
+      {
+        id: 'p1_12',
+        num: 12,
+        topic: `Chương 2 • Sóng ngang`,
+        stem: `Khi ném một hòn đá xuống mặt hồ phẳng lặng, sóng lan truyền trên mặt nước là sóng ngang. Sóng ngang là sóng mà các phần tử của môi trường dao động`,
+        options: [
+          `theo phương vuông góc với phương truyền sóng.`,
+          `theo phương trùng với phương truyền sóng.`,
+          `cùng pha với nhau tại mọi điểm.`,
+          `theo mọi phương trong không gian.`
+        ],
+        correct: 0,
+        explanation: `Sóng ngang là sóng trong đó các phần tử môi trường dao động theo phương vuông góc với phương truyền sóng.`
+      },
+      {
+        id: 'p1_13',
+        num: 13,
+        topic: `Chương 2 • Môi trường truyền sóng dọc`,
+        stem: `Sóng dọc (sóng cơ) truyền được trong các môi trường nào sau đây?`,
+        options: [
+          `Chỉ trong chất khí.`,
+          `Chất rắn, chất lỏng và chất khí.`,
+          `Chỉ trong chất rắn và trên bề mặt chất lỏng.`,
+          `Chất rắn, chất lỏng, chất khí và chân không.`
+        ],
+        correct: 1,
+        explanation: `Sóng dọc truyền được trong cả chất rắn, chất lỏng và chất khí. Sóng cơ không truyền được trong chân không.`
+      },
+      {
+        id: 'p1_14',
+        num: 14,
+        topic: `Chương 2 • Cơ chế sóng dọc`,
+        stem: `Hình bên mô tả sóng truyền trên một lò xo dài khi đầu lò xo được đẩy – kéo liên tục dọc theo trục lò xo; trên lò xo xuất hiện các vùng nén và vùng giãn xen kẽ nhau. Phát biểu nào sau đây <strong>đúng</strong>?`,
+        figureSvg: `
+          <svg viewBox="0 0 420 110" role="img" aria-label="Sóng dọc trên lò xo với các vùng nén và giãn xen kẽ">
+            <rect x="20" y="18" width="380" height="58" rx="8" fill="var(--surface)" stroke="var(--outline-variant)"/>
+            <!-- Coils: compressed around x=90 and x=250, stretched around x=170 and x=330 -->
+            <path d="M 35 47 L 45 27 L 55 67 L 65 27 L 72 67 L 78 27 L 84 67 L 90 27 L 96 67 L 102 27 L 108 67 L 122 27 L 140 67 L 160 27 L 182 67 L 204 27 L 222 67 L 234 27 L 240 67 L 246 27 L 252 67 L 258 27 L 264 67 L 270 27 L 278 67 L 296 27 L 318 67 L 340 27 L 362 67 L 382 27 L 392 47"
+                  fill="none" stroke="var(--primary)" stroke-width="2.4" stroke-linejoin="round"/>
+            <text x="90" y="96" font-size="12" font-weight="700" fill="var(--error)" text-anchor="middle">Vùng nén</text>
+            <text x="172" y="96" font-size="12" font-weight="700" fill="var(--on-surface-variant)" text-anchor="middle">Vùng giãn</text>
+            <text x="252" y="96" font-size="12" font-weight="700" fill="var(--error)" text-anchor="middle">Vùng nén</text>
+            <text x="334" y="96" font-size="12" font-weight="700" fill="var(--on-surface-variant)" text-anchor="middle">Vùng giãn</text>
+          </svg>
+        `,
+        figureCaption: `Sự phân bố các vùng nén và vùng giãn dọc theo trục lò xo`,
+        options: [
+          `Các vòng lò xo dao động theo phương vuông góc với trục lò xo.`,
+          `Các vòng lò xo di chuyển theo sóng từ đầu này đến đầu kia của lò xo.`,
+          `Đây là sóng dọc, các vòng lò xo dao động dọc theo trục lò xo quanh vị trí cân bằng.`,
+          `Đây là sóng ngang vì trên lò xo có các vùng nén và vùng giãn.`
+        ],
+        correct: 2,
+        explanation: `Khi sóng truyền đi, các vòng lò xo không dịch chuyển theo sóng từ đầu này sang đầu kia mà chỉ dao động tại chỗ quanh vị trí cân bằng theo phương trùng với trục lò xo (sóng dọc).`
+      },
+      {
+        id: 'p1_15',
+        num: 15,
+        topic: `Chương 2 • Truyền sóng qua môi trường`,
+        stem: `Khi một sóng âm truyền từ không khí vào nước, đại lượng nào sau đây <strong>không</strong> thay đổi?`,
+        options: [
+          `Tốc độ truyền sóng.`,
+          `Bước sóng.`,
+          `Tần số của sóng.`,
+          `Năng lượng sóng.`
+        ],
+        correct: 2,
+        explanation: `Tần số của sóng chỉ phụ thuộc vào nguồn phát nên không đổi khi sóng truyền từ môi trường này sang môi trường khác; tốc độ và bước sóng sẽ thay đổi.`
+      },
+      {
+        id: 'p1_16',
+        num: 16,
+        topic: `Chương 2 • Ứng dụng sóng điện từ`,
+        stem: `Trong y tế và đời sống, loại bức xạ điện từ nào sau đây thường được dùng để diệt khuẩn, khử trùng dụng cụ và nguồn nước?`,
+        options: [
+          `Tia tử ngoại.`,
+          `Tia hồng ngoại.`,
+          `Sóng vô tuyến.`,
+          `Ánh sáng đỏ.`
+        ],
+        correct: 0,
+        explanation: `Tia tử ngoại (UV) có năng lượng photon lớn, tác dụng sinh học mạnh giúp tiêu diệt vi khuẩn, thường dùng để khử trùng dụng cụ y tế và nguồn nước.`
+      },
+      {
+        id: 'p1_17',
+        num: 17,
+        topic: `Chương 2 • Giao thoa sóng cơ`,
+        stem: `Trong giao thoa sóng nước với hai nguồn kết hợp <span class="math">S<sub>1</sub>, S<sub>2</sub></span> dao động cùng pha, bước sóng <span class="math">λ</span>. Điểm <span class="math">M</span> cách hai nguồn lần lượt <span class="math">d<sub>1</sub>, d<sub>2</sub></span> dao động với biên độ cực đại khi (<span class="math">k</span> là số nguyên)`,
+        options: [
+          `<span class="math">d<sub>2</sub> − d<sub>1</sub> = (k + 0,5)λ</span>.`,
+          `<span class="math">d<sub>2</sub> − d<sub>1</sub> = k<span class="frac"><span class="num">λ</span><span class="den">4</span></span></span>.`,
+          `<span class="math">d<sub>2</sub> − d<sub>1</sub> = (k + 0,25)λ</span>.`,
+          `<span class="math">d<sub>2</sub> − d<sub>1</sub> = kλ</span>.`
+        ],
+        correct: 3,
+        explanation: `Với hai nguồn kết hợp dao động cùng pha, cực đại giao thoa xảy ra tại những điểm có hiệu đường đi bằng một số nguyên lần bước sóng: <span class="math">d<sub>2</sub> − d<sub>1</sub> = kλ</span> (<span class="math">k ∈ ℤ</span>).`
+      },
+      {
+        id: 'p1_18',
+        num: 18,
+        topic: `Chương 2 • Giao thoa ánh sáng Y-âng`,
+        stem: `Trong thí nghiệm Y-âng (Young) về giao thoa ánh sáng đơn sắc. Giữ nguyên khoảng cách giữa hai khe <span class="math">a</span> và bước sóng ánh sáng <span class="math">λ</span>, nếu tăng khoảng cách <span class="math">D</span> từ mặt phẳng chứa hai khe đến màn lên gấp đôi thì khoảng vân <span class="math">i</span> trên màn`,
+        options: [
+          `giảm 2 lần.`,
+          `không đổi.`,
+          `tăng 2 lần.`,
+          `tăng 4 lần.`
+        ],
+        correct: 2,
+        explanation: `Từ công thức khoảng vân <span class="math">i = <span class="frac"><span class="num">λD</span><span class="den">a</span></span></span>, khoảng vân <span class="math">i</span> tỉ lệ thuận với <span class="math">D</span>. Khi tăng <span class="math">D</span> lên 2 lần thì <span class="math">i</span> tăng 2 lần.`
+      }
+    ];
+
+    const PART2_QUESTIONS = [
+      {
+        id: 'p2_1',
+        num: 1,
+        topic: `Chương 2 • Sóng âm truyền qua mặt phân cách`,
+        stem: `Một nguồn âm đặt trong nước phát ra sóng âm có tần số <span class="math">850 Hz</span>, truyền trong nước với tốc độ <span class="math">1530 m/s</span>. Khi tới mặt phân cách giữa nước và không khí, một phần sóng âm truyền sang không khí với tốc độ <span class="math">340 m/s</span> (hình bên mô tả các đỉnh sóng trong hai môi trường).`,
+        figureSvg: `
+          <svg viewBox="0 0 420 150" role="img" aria-label="Sóng âm truyền từ nước sang không khí">
+            <rect x="10" y="10" width="200" height="130" fill="var(--primary-container)" stroke="var(--primary-container-strong)"/>
+            <rect x="210" y="10" width="200" height="130" fill="var(--surface)" stroke="var(--outline-variant)"/>
+            <line x1="210" y1="10" x2="210" y2="140" stroke="var(--primary)" stroke-width="2.5"/>
+            <text x="110" y="28" font-size="12" font-weight="700" fill="var(--on-primary-container)" text-anchor="middle">Nước (v₁ = 1530 m/s)</text>
+            <text x="310" y="28" font-size="12" font-weight="700" fill="var(--on-surface-variant)" text-anchor="middle">Không khí (v₂ = 340 m/s)</text>
+            <!-- Water wavefronts (wide wavelength) -->
+            <line x1="45" y1="44" x2="45" y2="124" stroke="var(--primary)" stroke-width="3"/>
+            <line x1="115" y1="44" x2="115" y2="124" stroke="var(--primary)" stroke-width="3"/>
+            <line x1="185" y1="44" x2="185" y2="124" stroke="var(--primary)" stroke-width="3"/>
+            <!-- Air wavefronts (short wavelength) -->
+            <line x1="230" y1="44" x2="230" y2="124" stroke="var(--error)" stroke-width="2.2"/>
+            <line x1="255" y1="44" x2="255" y2="124" stroke="var(--error)" stroke-width="2.2"/>
+            <line x1="280" y1="44" x2="280" y2="124" stroke="var(--error)" stroke-width="2.2"/>
+            <line x1="305" y1="44" x2="305" y2="124" stroke="var(--error)" stroke-width="2.2"/>
+            <line x1="330" y1="44" x2="330" y2="124" stroke="var(--error)" stroke-width="2.2"/>
+            <line x1="355" y1="44" x2="355" y2="124" stroke="var(--error)" stroke-width="2.2"/>
+            <line x1="380" y1="44" x2="380" y2="124" stroke="var(--error)" stroke-width="2.2"/>
+            <!-- Direction arrow -->
+            <line x1="60" y1="84" x2="365" y2="84" stroke="var(--on-surface)" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <polygon points="365,84 357,80 357,88" fill="var(--on-surface)"/>
+          </svg>
+        `,
+        figureCaption: `Minh họa các đỉnh sóng âm truyền qua mặt phân cách nước – không khí`,
+        statements: [
+          {
+            key: `a`,
+            text: `Sóng âm truyền trong nước là sóng dọc.`,
+            correct: true,
+            explain: `<strong>Đúng.</strong> Trong chất lỏng (nước) và chất khí (không khí), sóng âm lan truyền dưới dạng sóng dọc (dao động nén – giãn dọc theo phương truyền sóng).`
+          },
+          {
+            key: `b`,
+            text: `Tốc độ truyền âm trong nước nhỏ hơn tốc độ truyền âm trong không khí.`,
+            correct: false,
+            explain: `<strong>Sai (bẫy hay nhầm).</strong> Tốc độ truyền âm trong nước là <span class="math">1530 m/s</span>, lớn hơn rất nhiều so với trong không khí (<span class="math">340 m/s</span>) do mật độ và tính đàn hồi của nước lớn hơn.`
+          },
+          {
+            key: `c`,
+            text: `Bước sóng của sóng âm trong nước là <span class="math">1,8 m</span>.`,
+            correct: true,
+            explain: `<strong>Đúng.</strong> <span class="math">λ<sub>nước</sub> = <span class="frac"><span class="num">v<sub>1</sub></span><span class="den">f</span></span> = <span class="frac"><span class="num">1530</span><span class="den">850</span></span> = 1,8 m</span>.`
+          },
+          {
+            key: `d`,
+            text: `Khi truyền sang không khí, tần số sóng âm giảm xuống còn <span class="math">189 Hz</span> và bước sóng là <span class="math">0,4 m</span>.`,
+            correct: false,
+            explain: `<strong>Sai (bẫy phổ biến).</strong> Khi sóng truyền từ nước sang không khí, bước sóng giảm còn <span class="math">λ<sub>kk</sub> = <span class="frac"><span class="num">340</span><span class="den">850</span></span> = 0,4 m</span>, nhưng <strong>tần số sóng luôn không đổi</strong> bằng <span class="math">850 Hz</span>.`
+          }
+        ]
+      },
+      {
+        id: 'p2_2',
+        num: 2,
+        topic: `Chương 2 • Thang sóng điện từ & Ứng dụng`,
+        stem: `Bảng dưới đây cho biết bước sóng trong chân không của các miền sóng điện từ. Đèn LED trong chiếc điều khiển từ xa của ti vi phát ra bức xạ có bước sóng <span class="math">940 nm</span>. Lấy tốc độ ánh sáng trong chân không <span class="math">c = 3·10<sup>8</sup> m/s</span>.`,
+        extraHtml: `
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Miền sóng điện từ</th>
+                  <th>Bước sóng trong chân không (m)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Sóng vô tuyến</td><td>từ <span class="math">10<sup>−3</sup></span> đến <span class="math">10<sup>4</sup></span></td></tr>
+                <tr><td>Tia hồng ngoại</td><td>từ <span class="math">7,6·10<sup>−7</sup></span> đến <span class="math">10<sup>−3</sup></span></td></tr>
+                <tr><td>Ánh sáng nhìn thấy</td><td>từ <span class="math">3,8·10<sup>−7</sup></span> đến <span class="math">7,6·10<sup>−7</sup></span></td></tr>
+                <tr><td>Tia tử ngoại</td><td>từ <span class="math">10<sup>−8</sup></span> đến <span class="math">3,8·10<sup>−7</sup></span></td></tr>
+                <tr><td>Tia X</td><td>từ <span class="math">10<sup>−11</sup></span> đến <span class="math">10<sup>−8</sup></span></td></tr>
+                <tr><td>Tia gamma</td><td>nhỏ hơn <span class="math">10<sup>−11</sup></span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        `,
+        statements: [
+          {
+            key: `a`,
+            text: `Sóng điện từ là sóng ngang.`,
+            correct: true,
+            explain: `<strong>Đúng.</strong> Sóng điện từ luôn là sóng ngang (vectơ cường độ điện trường và vectơ cảm ứng từ vuông góc với nhau và vuông góc với phương truyền sóng).`
+          },
+          {
+            key: `b`,
+            text: `Trong chân không, sóng điện từ có tần số càng lớn thì truyền đi càng nhanh.`,
+            correct: false,
+            explain: `<strong>Sai (bẫy kiến thức).</strong> Trong chân không, mọi sóng điện từ (từ sóng vô tuyến đến tia gamma) đều truyền đi với cùng một tốc độ <span class="math">c = 3·10<sup>8</sup> m/s</span>, không phụ thuộc vào tần số.`
+          },
+          {
+            key: `c`,
+            text: `Theo bảng, bức xạ do đèn LED phát ra thuộc miền tia hồng ngoại.`,
+            correct: true,
+            explain: `<strong>Đúng.</strong> <span class="math">λ = 940 nm = 9,4·10<sup>−7</sup> m</span>, nằm trong khoảng <span class="math">7,6·10<sup>−7</sup> m</span> đến <span class="math">10<sup>−3</sup> m</span> (miền tia hồng ngoại).`
+          },
+          {
+            key: `d`,
+            text: `Tần số của bức xạ do đèn LED phát ra xấp xỉ <span class="math">3,2·10<sup>14</sup> Hz</span>.`,
+            correct: true,
+            explain: `<strong>Đúng.</strong> <span class="math">f = <span class="frac"><span class="num">c</span><span class="den">λ</span></span> = <span class="frac"><span class="num">3·10<sup>8</sup></span><span class="den">940·10<sup>−9</sup></span></span> ≈ 3,19·10<sup>14</sup> ≈ 3,2·10<sup>14</sup> Hz</span>.`
+          }
+        ]
+      },
+      {
+        id: 'p2_3',
+        num: 3,
+        topic: `Chương 2 • Thí nghiệm giao thoa ánh sáng Y-âng`,
+        stem: `Trong thí nghiệm giao thoa ánh sáng của Y-âng (Young), sử dụng ánh sáng đơn sắc có bước sóng <span class="math">λ</span>, khoảng cách giữa hai khe là <span class="math">a</span>, khoảng cách từ mặt phẳng chứa hai khe đến màn quan sát là <span class="math">D</span>.`,
+        statements: [
+          {
+            key: `a`,
+            text: `Khoảng cách giữa hai vân sáng liên tiếp trên màn được gọi là khoảng vân <span class="math">i</span>.`,
+            correct: true,
+            explain: `<strong>Đúng.</strong> Khoảng vân <span class="math">i</span> là khoảng cách giữa hai vân sáng liên tiếp (hoặc hai vân tối liên tiếp) trên màn.`
+          },
+          {
+            key: `b`,
+            text: `Bước sóng của ánh sáng trong thí nghiệm được xác định theo công thức <span class="math">λ = <span class="frac"><span class="num">a·D</span><span class="den">i</span></span></span>.`,
+            correct: false,
+            explain: `<strong>Sai (bẫy biến đổi công thức).</strong> Từ <span class="math">i = <span class="frac"><span class="num">λD</span><span class="den">a</span></span></span> suy ra <span class="math">λ = <span class="frac"><span class="num">a·i</span><span class="den">D</span></span></span>, không phải <span class="math"><span class="frac"><span class="num">a·D</span><span class="den">i</span></span></span>.`
+          },
+          {
+            key: `c`,
+            text: `Tại một điểm <span class="math">M</span> trên màn ban đầu là vân sáng, nếu dịch chuyển màn ra xa hai khe thì bậc vân sáng tại <span class="math">M</span> giảm.`,
+            correct: true,
+            explain: `<strong>Đúng.</strong> Tọa độ vân sáng tại <span class="math">M</span> không đổi: <span class="math">x<sub>M</sub> = k<span class="frac"><span class="num">λD</span><span class="den">a</span></span> ⇒ k = <span class="frac"><span class="num">x<sub>M</sub>a</span><span class="den">λD</span></span></span>. Khi dịch màn ra xa (<span class="math">D</span> tăng) thì bậc vân <span class="math">k</span> giảm.`
+          },
+          {
+            key: `d`,
+            text: `Nếu dịch chuyển màn quan sát lại gần hai khe thì khoảng vân <span class="math">i</span> tăng lên.`,
+            correct: false,
+            explain: `<strong>Sai.</strong> Dịch màn lại gần hai khe làm <span class="math">D</span> giảm; vì <span class="math">i = <span class="frac"><span class="num">λD</span><span class="den">a</span></span></span> tỉ lệ thuận với <span class="math">D</span> nên khoảng vân <span class="math">i</span> sẽ giảm đi.`
+          }
+        ]
+      },
+      {
+        id: 'p2_4',
+        num: 4,
+        topic: `Chương 2 • Giao thoa sóng trên mặt nước`,
+        stem: `Trong thí nghiệm giao thoa sóng trên mặt nước với hai nguồn kết hợp <span class="math">A</span> và <span class="math">B</span> dao động cùng pha, tốc độ truyền sóng là <span class="math">0,5 m/s</span> với tần số sóng là <span class="math">25 Hz</span>. Cho biết hai nguồn cách nhau <span class="math">13 cm</span>.`,
+        statements: [
+          {
+            key: `a`,
+            text: `Bước sóng truyền trên mặt nước là <span class="math">λ = 2,0 cm</span>.`,
+            correct: true,
+            explain: `<strong>Đúng.</strong> Đổi <span class="math">v = 0,5 m/s = 50 cm/s</span> ⇒ <span class="math">λ = <span class="frac"><span class="num">v</span><span class="den">f</span></span> = <span class="frac"><span class="num">50</span><span class="den">25</span></span> = 2,0 cm</span>.`
+          },
+          {
+            key: `b`,
+            text: `Trong vùng không gian giữa hai nguồn, có 12 đường hypebol là tập hợp của những điểm đứng yên.`,
+            correct: true,
+            explain: `<strong>Đúng.</strong> Số cực tiểu trên đoạn <span class="math">AB</span> thỏa mãn <span class="math">−<span class="frac"><span class="num">AB</span><span class="den">λ</span></span> − 0,5 &lt; k &lt; <span class="frac"><span class="num">AB</span><span class="den">λ</span></span> − 0,5 ⇒ −7 &lt; k &lt; 6</span>. Có 12 giá trị nguyên <span class="math">k ∈ {−6; −5; …; 4; 5}</span> tương ứng 12 vân cực tiểu.`
+          },
+          {
+            key: `c`,
+            text: `Trên đoạn <span class="math">AB</span>, khoảng cách giữa 2 điểm liên tiếp dao động với biên độ cực đại bằng khoảng cách giữa 2 điểm liên tiếp đứng yên.`,
+            correct: true,
+            explain: `<strong>Đúng.</strong> Trên đoạn nối hai nguồn, khoảng cách giữa hai cực đại liên tiếp và khoảng cách giữa hai cực tiểu liên tiếp đều bằng <span class="math"><span class="frac"><span class="num">λ</span><span class="den">2</span></span> = 1,0 cm</span>.`
+          },
+          {
+            key: `d`,
+            text: `Trên đoạn <span class="math">AB</span>, khoảng cách giữa một điểm dao động với biên độ cực đại và một điểm đứng yên gần nhất bằng một nửa bước sóng.`,
+            correct: false,
+            explain: `<strong>Sai (bẫy kinh điển).</strong> Trên đoạn <span class="math">AB</span>, khoảng cách giữa một cực đại và một cực tiểu gần nhất là <span class="math"><span class="frac"><span class="num">λ</span><span class="den">4</span></span> = 0,5 cm</span> (một phần tư bước sóng), không phải nửa bước sóng.`
+          }
+        ]
+      }
+    ];
+
+    const PART3_QUESTIONS = [
+      {
+        id: 'p3_1',
+        num: 1,
+        topic: `Chương 2 • Thực nghiệm đo tần số âm`,
+        stem: `Một nhóm học sinh dùng micro nối với dao động kí điện tử để đo tần số âm do một còi điện phát ra. Hình bên là dạng sóng âm hiển thị trên màn hình; núm điều chỉnh thời gian đặt ở chế độ <span class="math">0,25 ms/độ chia</span> (mỗi ô theo phương ngang ứng với <span class="math">0,25 ms</span>). Tần số của âm do còi phát ra là bao nhiêu héc (Hz)?`,
+        figureSvg: `
+          <svg viewBox="0 0 440 210" role="img" aria-label="Màn hình dao động kí hiển thị sóng âm">
+            <rect x="20" y="15" width="400" height="160" rx="10" fill="var(--scope-bg)" stroke="var(--outline)" stroke-width="2"/>
+            <!-- 8 horizontal divisions (each 50px), 4 vertical divisions (each 40px) -->
+            <g stroke="var(--scope-grid)" stroke-width="1">
+              <line x1="70" y1="15" x2="70" y2="175"/><line x1="120" y1="15" x2="120" y2="175"/>
+              <line x1="170" y1="15" x2="170" y2="175"/><line x1="220" y1="15" x2="220" y2="175"/>
+              <line x1="270" y1="15" x2="270" y2="175"/><line x1="320" y1="15" x2="320" y2="175"/>
+              <line x1="370" y1="15" x2="370" y2="175"/>
+              <line x1="20" y1="55" x2="420" y2="55"/><line x1="20" y1="95" x2="420" y2="95"/>
+              <line x1="20" y1="135" x2="420" y2="135"/>
+            </g>
+            <!-- Center axis -->
+            <line x1="20" y1="95" x2="420" y2="95" stroke="var(--on-surface-muted)" stroke-width="1.2" stroke-dasharray="3 3"/>
+            <!-- 2 full sine periods across 8 divisions (200px per period) -->
+            <path id="scope-wave-path" d="M 20 95 C 52 15, 88 15, 120 95 C 152 175, 188 175, 220 95 C 252 15, 288 15, 320 95 C 352 175, 388 175, 420 95"
+                  fill="none" stroke="var(--scope-trace)" stroke-width="3" stroke-linecap="round"/>
+            <!-- Period bracket across 4 divisions (x=20 to x=220) -->
+            <line x1="20" y1="184" x2="220" y2="184" stroke="var(--scope-accent)" stroke-width="2"/>
+            <line x1="20" y1="178" x2="20" y2="190" stroke="var(--scope-accent)" stroke-width="2"/>
+            <line x1="220" y1="178" x2="220" y2="190" stroke="var(--scope-accent)" stroke-width="2"/>
+            <text x="120" y="202" font-size="12" font-weight="700" fill="var(--on-surface)" text-anchor="middle">1 chu kì T = 4 ô (0,25 ms/ô)</text>
+          </svg>
+        `,
+        figureCaption: `Màn hình dao động kí: mỗi ô ngang = 0,25 ms`,
+        unit: `Hz`,
+        acceptedValues: [1000],
+        tolerance: 0.5,
+        displayAnswer: `1000`,
+        explanation: `Quan sát màn hình dao động kí, 1 chu kì sóng chiếm đúng 4 ô ngang: <span class="math">T = 4 × 0,25 ms = 1,0 ms = 10<sup>−3</sup> s</span>. Suy ra tần số âm là <span class="math">f = <span class="frac"><span class="num">1</span><span class="den">T</span></span> = <span class="frac"><span class="num">1</span><span class="den">10<sup>−3</sup></span></span> = 1000 Hz</span>.`
+      },
+      {
+        id: 'p3_2',
+        num: 2,
+        topic: `Chương 2 • Đồ thị sóng cơ hình sin`,
+        stem: `Hình bên là đồ thị li độ – khoảng cách <span class="math">u(x)</span> của một sóng cơ hình sin tại một thời điểm. Biết tần số của sóng là <span class="math">5 Hz</span>. Tốc độ truyền sóng là bao nhiêu mét trên giây (m/s)?`,
+        figureSvg: `
+          <svg viewBox="0 0 460 205" role="img" aria-label="Đồ thị li độ u theo khoảng cách x">
+            <!-- Horizontal gridlines -->
+            <line x1="56" y1="35" x2="430" y2="35" stroke="var(--outline-variant)" stroke-dasharray="4 4"/>
+            <line x1="56" y1="155" x2="430" y2="155" stroke="var(--outline-variant)" stroke-dasharray="4 4"/>
+            <!-- Vertical gridlines every 10 cm (55px per 10cm, x0=56) -->
+            <g stroke="var(--outline-variant)" stroke-dasharray="3 3">
+              <line x1="111" y1="25" x2="111" y2="165"/>
+              <line x1="166" y1="25" x2="166" y2="165"/>
+              <line x1="221" y1="25" x2="221" y2="165"/>
+              <line x1="276" y1="25" x2="276" y2="165"/>
+              <line x1="331" y1="25" x2="331" y2="165"/>
+              <line x1="386" y1="25" x2="386" y2="165"/>
+            </g>
+            <!-- Axes -->
+            <line x1="56" y1="95" x2="436" y2="95" stroke="var(--on-surface)" stroke-width="1.8"/>
+            <line x1="56" y1="170" x2="56" y2="18" stroke="var(--on-surface)" stroke-width="1.8"/>
+            <polygon points="436,95 428,91 428,99" fill="var(--on-surface)"/>
+            <polygon points="56,18 52,26 60,26" fill="var(--on-surface)"/>
+            <!-- Wave: lambda = 40cm = 220px (x=56 to x=276), half-wave = 110px -->
+            <path d="M 56 95 C 88 15, 134 15, 166 95 C 198 175, 244 175, 276 95 C 308 15, 354 15, 386 95"
+                  fill="none" stroke="var(--primary)" stroke-width="3" stroke-linecap="round"/>
+            <!-- Axis Labels -->
+            <text x="48" y="24" font-size="12" font-weight="700" fill="var(--on-surface)" text-anchor="end">u (cm)</text>
+            <text x="48" y="40" font-size="11" font-weight="600" fill="var(--on-surface-variant)" text-anchor="end">+4</text>
+            <text x="48" y="100" font-size="11" font-weight="600" fill="var(--on-surface-variant)" text-anchor="end">0</text>
+            <text x="48" y="160" font-size="11" font-weight="600" fill="var(--on-surface-variant)" text-anchor="end">−4</text>
+            <text x="436" y="114" font-size="12" font-weight="700" fill="var(--on-surface)" text-anchor="end">x (cm)</text>
+            <text x="111" y="112" font-size="11" font-weight="700" fill="var(--on-surface-variant)" text-anchor="middle">10</text>
+            <text x="166" y="112" font-size="11" font-weight="700" fill="var(--on-surface-variant)" text-anchor="middle">20</text>
+            <text x="221" y="112" font-size="11" font-weight="700" fill="var(--on-surface-variant)" text-anchor="middle">30</text>
+            <text x="276" y="112" font-size="11" font-weight="700" fill="var(--primary)" text-anchor="middle">40</text>
+            <text x="331" y="112" font-size="11" font-weight="700" fill="var(--on-surface-variant)" text-anchor="middle">50</text>
+            <text x="386" y="112" font-size="11" font-weight="700" fill="var(--on-surface-variant)" text-anchor="middle">60</text>
+            <!-- Highlight points -->
+            <circle cx="56" cy="95" r="3.5" fill="var(--primary)"/>
+            <circle cx="276" cy="95" r="4" fill="var(--error)"/>
+          </svg>
+        `,
+        figureCaption: `Đồ thị li độ u theo tọa độ x của sóng cơ hình sin`,
+        unit: `m/s`,
+        acceptedValues: [2],
+        tolerance: 0.05,
+        displayAnswer: `2`,
+        explanation: `Từ đồ thị, một bước sóng hoàn chỉnh dài <span class="math">λ = 40 cm = 0,4 m</span>. Với tần số <span class="math">f = 5 Hz</span>, tốc độ truyền sóng là <span class="math">v = λ·f = 0,4 × 5 = 2 m/s</span>.`
+      },
+      {
+        id: 'p3_3',
+        num: 3,
+        topic: `Chương 2 • Đo bước sóng ánh sáng Y-âng`,
+        stem: `Hình bên mô tả hệ vân giao thoa quan sát được trên màn trong thí nghiệm Y-âng với ánh sáng đơn sắc (<span class="math">O</span> là vân sáng trung tâm; khoảng cách từ vân sáng trung tâm <span class="math">O</span> đến vân sáng bậc 4 đo được là <span class="math">8,0 mm</span>). Biết khoảng cách giữa hai khe là <span class="math">0,3 mm</span>, khoảng cách từ mặt phẳng chứa hai khe đến màn quan sát là <span class="math">1,0 m</span>. Bước sóng của ánh sáng dùng trong thí nghiệm là bao nhiêu nanômét (nm)?`,
+        figureSvg: `
+          <svg viewBox="0 0 420 140" role="img" aria-label="Hệ vân giao thoa Y-âng trên màn">
+            <rect x="20" y="16" width="380" height="72" rx="8" fill="var(--fringe-bg)" stroke="var(--outline)"/>
+            <!-- Symmetric bright fringes centered at x=210, spacing = 36px -->
+            <g fill="var(--fringe-glow)">
+              <rect x="28" y="20" width="8" height="64" rx="3" opacity="0.75"/>
+              <rect x="64" y="20" width="8" height="64" rx="3" opacity="0.82"/>
+              <rect x="100" y="20" width="8" height="64" rx="3" opacity="0.9"/>
+              <rect x="136" y="20" width="8" height="64" rx="3" opacity="0.95"/>
+              <rect x="172" y="20" width="8" height="64" rx="3"/>
+              <rect x="206" y="20" width="9" height="64" rx="3"/>
+              <rect x="242" y="20" width="8" height="64" rx="3"/>
+              <rect x="278" y="20" width="8" height="64" rx="3" opacity="0.95"/>
+              <rect x="314" y="20" width="8" height="64" rx="3" opacity="0.9"/>
+              <rect x="350" y="20" width="8" height="64" rx="3" opacity="0.82"/>
+              <rect x="386" y="20" width="8" height="64" rx="3" opacity="0.75"/>
+            </g>
+            <!-- Labels O and order 4 -->
+            <text x="210" y="105" font-size="12" font-weight="800" fill="var(--on-surface)" text-anchor="middle">O (bậc 0)</text>
+            <text x="246" y="105" font-size="11" fill="var(--on-surface-variant)" text-anchor="middle">1</text>
+            <text x="282" y="105" font-size="11" fill="var(--on-surface-variant)" text-anchor="middle">2</text>
+            <text x="318" y="105" font-size="11" fill="var(--on-surface-variant)" text-anchor="middle">3</text>
+            <text x="354" y="105" font-size="12" font-weight="800" fill="var(--primary)" text-anchor="middle">4</text>
+            <!-- Measurement bracket from O (210) to order 4 (354) -->
+            <line x1="210" y1="118" x2="354" y2="118" stroke="var(--primary)" stroke-width="2"/>
+            <line x1="210" y1="112" x2="210" y2="124" stroke="var(--primary)" stroke-width="2"/>
+            <line x1="354" y1="112" x2="354" y2="124" stroke="var(--primary)" stroke-width="2"/>
+            <text x="282" y="134" font-size="12" font-weight="700" fill="var(--primary)" text-anchor="middle">8,0 mm (4 khoảng vân)</text>
+          </svg>
+        `,
+        figureCaption: `Hệ vân giao thoa đơn sắc trên màn quan sát`,
+        unit: `nm`,
+        acceptedValues: [600],
+        tolerance: 1,
+        displayAnswer: `600`,
+        explanation: `Khoảng cách từ vân sáng trung tâm đến vân sáng bậc 4 bằng <span class="math">4i = 8,0 mm ⇒ i = 2,0 mm</span>. Suy ra bước sóng ánh sáng <span class="math">λ = <span class="frac"><span class="num">a·i</span><span class="den">D</span></span> = <span class="frac"><span class="num">0,3 × 2,0</span><span class="den">1,0</span></span> = 0,60 μm = 600 nm</span>.`
+      },
+      {
+        id: 'p3_4',
+        num: 4,
+        topic: `Chương 2 • Sóng điện từ trong thiên văn`,
+        stem: `Để đo khoảng cách từ Trái Đất đến Mặt Trăng, người ta chiếu một xung laser từ Trái Đất tới gương phản xạ đặt trên Mặt Trăng và đo được tổng thời gian từ lúc phát đến lúc nhận lại xung phản xạ là <span class="math">2,56 s</span>. Lấy <span class="math">c = 3·10<sup>8</sup> m/s</span>. Khoảng cách từ Trái Đất đến Mặt Trăng là bao nhiêu nghìn kilômét?`,
+        figureSvg: `
+          <svg viewBox="0 0 420 110" role="img" aria-label="Đo khoảng cách Trái Đất và Mặt Trăng bằng xung laser">
+            <circle cx="62" cy="55" r="28" fill="var(--primary)" opacity="0.9"/>
+            <text x="62" y="98" font-size="12" font-weight="700" fill="var(--on-surface)" text-anchor="middle">Trái Đất</text>
+            <circle cx="358" cy="55" r="18" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2"/>
+            <text x="358" y="98" font-size="12" font-weight="700" fill="var(--on-surface)" text-anchor="middle">Mặt Trăng</text>
+            <!-- Outgoing laser -->
+            <line x1="94" y1="45" x2="334" y2="45" stroke="var(--error)" stroke-width="2.2"/>
+            <polygon points="334,45 326,41 326,49" fill="var(--error)"/>
+            <!-- Returning laser -->
+            <line x1="334" y1="65" x2="94" y2="65" stroke="var(--positive)" stroke-width="2.2" stroke-dasharray="6 3"/>
+            <polygon points="94,65 102,61 102,69" fill="var(--positive)"/>
+            <text x="214" y="34" font-size="11.5" font-weight="700" fill="var(--error)" text-anchor="middle">Xung laser phát đi</text>
+            <text x="214" y="83" font-size="11.5" font-weight="700" fill="var(--positive)" text-anchor="middle">Xung phản xạ về (Tổng t = 2,56 s)</text>
+          </svg>
+        `,
+        figureCaption: `Nguyên lí đo khoảng cách Trái Đất – Mặt Trăng bằng laser phản xạ`,
+        unit: `nghìn km`,
+        acceptedValues: [384],
+        tolerance: 0.5,
+        displayAnswer: `384`,
+        explanation: `Thời gian xung laser truyền một chiều từ Trái Đất đến Mặt Trăng là <span class="math">t<sub>1</sub> = <span class="frac"><span class="num">2,56</span><span class="den">2</span></span> = 1,28 s</span>. Khoảng cách <span class="math">d = c·t<sub>1</sub> = 3·10<sup>8</sup> × 1,28 = 3,84·10<sup>8</sup> m = 384 000 km = 384 nghìn km</span>.`
+      },
+      {
+        id: 'p3_5',
+        num: 5,
+        topic: `Chương 1 • Đồ thị vận tốc & Cơ năng`,
+        stem: `Hình bên là đồ thị vận tốc – thời gian <span class="math">v(t)</span> của một vật có khối lượng <span class="math">200 g</span> dao động điều hòa. Lấy <span class="math">π<sup>2</sup> = 10</span>. Chọn mốc thế năng tại vị trí cân bằng. Cơ năng của vật bằng bao nhiêu milijun (mJ)?`,
+        figureSvg: `
+          <svg viewBox="0 0 440 205" role="img" aria-label="Đồ thị vận tốc theo thời gian của vật dao động điều hòa">
+            <line x1="64" y1="35" x2="410" y2="35" stroke="var(--outline-variant)" stroke-dasharray="4 4"/>
+            <line x1="64" y1="155" x2="410" y2="155" stroke="var(--outline-variant)" stroke-dasharray="4 4"/>
+            <g stroke="var(--outline-variant)" stroke-dasharray="3 3">
+              <line x1="144" y1="25" x2="144" y2="165"/>
+              <line x1="224" y1="25" x2="224" y2="165"/>
+              <line x1="304" y1="25" x2="304" y2="165"/>
+              <line x1="384" y1="25" x2="384" y2="165"/>
+            </g>
+            <!-- Axes -->
+            <line x1="64" y1="95" x2="420" y2="95" stroke="var(--on-surface)" stroke-width="1.8"/>
+            <line x1="64" y1="172" x2="64" y2="16" stroke="var(--on-surface)" stroke-width="1.8"/>
+            <polygon points="420,95 412,91 412,99" fill="var(--on-surface)"/>
+            <polygon points="64,16 60,24 68,24" fill="var(--on-surface)"/>
+            <!-- 1 full period across 320px (x=64 to x=384, quarter=80px) -->
+            <path d="M 64 95 C 108 15, 180 15, 224 95 C 268 175, 340 175, 384 95"
+                  fill="none" stroke="var(--primary)" stroke-width="3" stroke-linecap="round"/>
+            <!-- Labels -->
+            <text x="56" y="20" font-size="12" font-weight="700" fill="var(--on-surface)" text-anchor="end">v (cm/s)</text>
+            <text x="56" y="40" font-size="11.5" font-weight="700" fill="var(--primary)" text-anchor="end">+20π</text>
+            <text x="56" y="100" font-size="11" font-weight="600" fill="var(--on-surface-variant)" text-anchor="end">0</text>
+            <text x="56" y="160" font-size="11.5" font-weight="700" fill="var(--primary)" text-anchor="end">−20π</text>
+            <text x="422" y="114" font-size="12" font-weight="700" fill="var(--on-surface)" text-anchor="end">t (s)</text>
+            <text x="144" y="112" font-size="11" font-weight="600" fill="var(--on-surface-variant)" text-anchor="middle">0,25</text>
+            <text x="224" y="112" font-size="11" font-weight="600" fill="var(--on-surface-variant)" text-anchor="middle">0,50</text>
+            <text x="304" y="112" font-size="11" font-weight="600" fill="var(--on-surface-variant)" text-anchor="middle">0,75</text>
+            <text x="384" y="112" font-size="11.5" font-weight="700" fill="var(--error)" text-anchor="middle">1,00</text>
+          </svg>
+        `,
+        figureCaption: `Đồ thị vận tốc – thời gian của vật m = 200 g`,
+        unit: `mJ`,
+        acceptedValues: [40],
+        tolerance: 0.2,
+        displayAnswer: `40`,
+        explanation: `Từ đồ thị đọc được <span class="math">v<sub>max</sub> = 20π cm/s = 0,2π m/s</span>; khối lượng <span class="math">m = 200 g = 0,2 kg</span>. Cơ năng của vật bằng động năng cực đại: <span class="math">W = <span class="frac"><span class="num">1</span><span class="den">2</span></span>m v<sub>max</sub><sup>2</sup> = <span class="frac"><span class="num">1</span><span class="den">2</span></span> × 0,2 × (0,2π)<sup>2</sup> = 0,004π<sup>2</sup> = 0,04 J = 40 mJ</span> (vì <span class="math">π<sup>2</sup> = 10</span>).`
+      },
+      {
+        id: 'p3_6',
+        num: 6,
+        topic: `Chương 1 • Bảng số liệu thực nghiệm cộng hưởng`,
+        stem: `Một học sinh khảo sát dao động cưỡng bức của con lắc đơn có chiều dài <span class="math">ℓ = 1,0 m</span> tại nơi có gia tốc trọng trường <span class="math">g = π<sup>2</sup> m/s<sup>2</sup></span>. Bảng dưới đây ghi lại biên độ ổn định <span class="math">A</span> theo tần số <span class="math">f</span> của ngoại lực cưỡng bức. Từ bảng số liệu thực nghiệm và lí thuyết cộng hưởng, tần số dao động riêng <span class="math">f<sub>0</sub></span> của con lắc bằng bao nhiêu héc (Hz)?`,
+        extraHtml: `
+          <div class="data-table-wrap">
+            <table class="data-table centered">
+              <thead>
+                <tr>
+                  <th>Tần số ngoại lực <span class="math">f</span> (Hz)</th>
+                  <td>0,20</td>
+                  <td>0,35</td>
+                  <td><strong>0,50</strong></td>
+                  <td>0,65</td>
+                  <td>0,80</td>
+                  <td>1,00</td>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th>Biên độ ổn định <span class="math">A</span> (cm)</th>
+                  <td>1,8</td>
+                  <td>4,2</td>
+                  <td><strong>12,5</strong></td>
+                  <td>4,6</td>
+                  <td>2,1</td>
+                  <td>1,1</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        `,
+        unit: `Hz`,
+        acceptedValues: [0.5],
+        tolerance: 0.01,
+        displayAnswer: `0,5`,
+        explanation: `Từ bảng số liệu, biên độ dao động cưỡng bức đạt giá trị lớn nhất (<span class="math">A = 12,5 cm</span>) tại <span class="math">f = 0,50 Hz</span> (hiện tượng cộng hưởng). Kiểm chứng công thức con lắc đơn: <span class="math">f<sub>0</sub> = <span class="frac"><span class="num">1</span><span class="den">2π</span></span><span class="sqrt">√<span class="sqrt-rad"><span class="frac"><span class="num">g</span><span class="den">ℓ</span></span></span></span> = <span class="frac"><span class="num">1</span><span class="den">2π</span></span><span class="sqrt">√<span class="sqrt-rad"><span class="frac"><span class="num">π<sup>2</sup></span><span class="den">1,0</span></span></span></span> = 0,5 Hz</span>.`
+      }
+    ];
+
+    // =========================================================================
+    // APPLICATION STATE
+    // =========================================================================
+    let appState = {
+      studentName: '',
+      studentClass: '',
+      p1Answers: {},       // { p1_1: 0..3 }
+      p2Answers: {},       // { p2_1: { a: true|false, ... } }
+      p3Answers: {},       // { p3_1: "1000" }
+      elapsedSeconds: 0,
+      submitted: false,
+      submittedAt: '',
+      lastEvaluation: null
+    };
+
+    let timerIntervalId = null;
+
+    // =========================================================================
+    // RENDERING QUESTIONS
+    // =========================================================================
+    function renderAllQuestions() {
+      renderPart1();
+      renderPart2();
+      renderPart3();
+    }
+
+    function renderPart1() {
+      const container = document.getElementById('part1-container');
+      if (!container) return;
+      const letters = ['A', 'B', 'C', 'D'];
+      container.innerHTML = PART1_QUESTIONS.map(function (q) {
+        const figHtml = q.figureSvg
+          ? `<div class="figure-box">${q.figureSvg}<div class="figure-caption">${q.figureCaption || ''}</div></div>`
+          : '';
+        const optionsHtml = q.options.map(function (opt, idx) {
+          return `
+            <label class="option-card" id="card-${q.id}-${idx}" for="opt-${q.id}-${idx}">
+              <input type="radio" name="${q.id}" id="opt-${q.id}-${idx}" value="${idx}" onchange="selectPart1('${q.id}', ${idx})">
+              <span class="option-letter">${letters[idx]}</span>
+              <span class="option-text">${opt}</span>
+            </label>
+          `;
+        }).join('');
+        return `
+          <article class="question-card" id="qcard-${q.id}">
+            <div class="q-header">
+              <div class="q-badge-group">
+                <span class="q-number">Câu ${q.num}</span>
+                <span class="q-topic">${q.topic}</span>
+              </div>
+              <span class="q-status-tag" id="status-${q.id}"></span>
+            </div>
+            <div class="q-stem">${q.stem}</div>
+            ${figHtml}
+            <div class="options-grid">${optionsHtml}</div>
+            <div class="explanation-box" id="exp-${q.id}"></div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderPart2() {
+      const container = document.getElementById('part2-container');
+      if (!container) return;
+      container.innerHTML = PART2_QUESTIONS.map(function (q) {
+        const figHtml = q.figureSvg
+          ? `<div class="figure-box">${q.figureSvg}<div class="figure-caption">${q.figureCaption || ''}</div></div>`
+          : '';
+        const extraHtml = q.extraHtml ? q.extraHtml : '';
+        const statementsHtml = q.statements.map(function (st) {
+          return `
+            <div class="tf-row" id="tfrow-${q.id}-${st.key}">
+              <div class="tf-statement">
+                <strong>${st.key})</strong> ${st.text}
+              </div>
+              <div class="tf-controls">
+                <label class="tf-pill" id="tfpill-${q.id}-${st.key}-true" for="tf-${q.id}-${st.key}-true">
+                  <input type="radio" name="${q.id}_${st.key}" id="tf-${q.id}-${st.key}-true" value="true" onchange="selectPart2('${q.id}', '${st.key}', true)">
+                  Đúng
+                </label>
+                <label class="tf-pill" id="tfpill-${q.id}-${st.key}-false" for="tf-${q.id}-${st.key}-false">
+                  <input type="radio" name="${q.id}_${st.key}" id="tf-${q.id}-${st.key}-false" value="false" onchange="selectPart2('${q.id}', '${st.key}', false)">
+                  Sai
+                </label>
+              </div>
+            </div>
+          `;
+        }).join('');
+        return `
+          <article class="question-card" id="qcard-${q.id}">
+            <div class="q-header">
+              <div class="q-badge-group">
+                <span class="q-number">Câu ${q.num} (Đ/S)</span>
+                <span class="q-topic">${q.topic}</span>
+              </div>
+              <span class="q-status-tag" id="status-${q.id}"></span>
+            </div>
+            <div class="q-stem">${q.stem}</div>
+            ${figHtml}
+            ${extraHtml}
+            <div class="tf-list">${statementsHtml}</div>
+            <div class="explanation-box" id="exp-${q.id}"></div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderPart3() {
+      const container = document.getElementById('part3-container');
+      if (!container) return;
+      container.innerHTML = PART3_QUESTIONS.map(function (q) {
+        const figHtml = q.figureSvg
+          ? `<div class="figure-box">${q.figureSvg}<div class="figure-caption">${q.figureCaption || ''}</div></div>`
+          : '';
+        const extraHtml = q.extraHtml ? q.extraHtml : '';
+        return `
+          <article class="question-card" id="qcard-${q.id}">
+            <div class="q-header">
+              <div class="q-badge-group">
+                <span class="q-number">Câu ${q.num} (Trả lời ngắn)</span>
+                <span class="q-topic">${q.topic}</span>
+              </div>
+              <span class="q-status-tag" id="status-${q.id}"></span>
+            </div>
+            <div class="q-stem">${q.stem}</div>
+            ${figHtml}
+            ${extraHtml}
+            <div class="short-answer-row">
+              <div class="short-input-wrap">
+                <label class="field-label" for="input-${q.id}">Đáp số của bạn</label>
+                <input
+                  type="text"
+                  inputmode="decimal"
+                  id="input-${q.id}"
+                  class="text-input short-input"
+                  placeholder="Nhập giá trị số..."
+                  oninput="updatePart3('${q.id}', this.value)"
+                >
+              </div>
+              <span class="short-unit-pill">Đơn vị: ${q.unit}</span>
+            </div>
+            <div class="explanation-box" id="exp-${q.id}"></div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // INTERACTIONS & PERSISTENCE
+    // =========================================================================
+    function toggleFormulaDrawer() {
+      const body = document.getElementById('formula-drawer-body');
+      const btn = document.getElementById('formula-toggle-btn');
+      const label = document.getElementById('formula-toggle-text');
+      if (!body || !btn) return;
+      const willOpen = !body.classList.contains('is-open');
+      body.classList.toggle('is-open', willOpen);
+      btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+      if (label) label.textContent = willOpen ? 'Thu gọn' : 'Mở xem';
+    }
+
+    function handleStudentInfoChange() {
+      const nameInput = document.getElementById('student-name');
+      const classInput = document.getElementById('student-class');
+      if (nameInput) {
+        appState.studentName = nameInput.value;
+        if (nameInput.value.trim()) {
+          nameInput.classList.remove('is-error');
+          const errN = document.getElementById('error-name');
+          if (errN) errN.textContent = '';
+        }
+      }
+      if (classInput) {
+        appState.studentClass = classInput.value;
+        if (classInput.value.trim()) {
+          classInput.classList.remove('is-error');
+          const errC = document.getElementById('error-class');
+          if (errC) errC.textContent = '';
+        }
+      }
+      saveState();
+    }
+
+    function selectPart1(qId, optIdx) {
+      if (appState.submitted) return;
+      appState.p1Answers[qId] = optIdx;
+      for (let i = 0; i < 4; i++) {
+        const card = document.getElementById(`card-${qId}-${i}`);
+        if (card) card.classList.toggle('is-selected', i === optIdx);
+      }
+      clearQuestionWarning(qId);
+      updateProgressUI();
+      saveState();
+    }
+
+    function selectPart2(qId, key, val) {
+      if (appState.submitted) return;
+      if (!appState.p2Answers[qId]) appState.p2Answers[qId] = {};
+      appState.p2Answers[qId][key] = val;
+
+      const tPill = document.getElementById(`tfpill-${qId}-${key}-true`);
+      const fPill = document.getElementById(`tfpill-${qId}-${key}-false`);
+      if (tPill) tPill.classList.toggle('is-selected', val === true);
+      if (fPill) fPill.classList.toggle('is-selected', val === false);
+
+      const tfRow = document.getElementById(`tfrow-${qId}-${key}`);
+      if (tfRow) tfRow.classList.remove('is-warn');
+
+      const ansObj = appState.p2Answers[qId];
+      if (ansObj && ['a', 'b', 'c', 'd'].every(function (k) { return typeof ansObj[k] === 'boolean'; })) {
+        clearQuestionWarning(qId);
+      }
+      updateProgressUI();
+      saveState();
+    }
+
+    function updatePart3(qId, rawVal) {
+      if (appState.submitted) return;
+      appState.p3Answers[qId] = rawVal;
+      if (rawVal.trim() !== '') {
+        clearQuestionWarning(qId);
+      }
+      updateProgressUI();
+      saveState();
+    }
+
+    function clearQuestionWarning(qId) {
+      const card = document.getElementById(`qcard-${qId}`);
+      if (card) card.classList.remove('is-unanswered-warn');
+      if (!appState.submitted) {
+        const status = document.getElementById(`status-${qId}`);
+        if (status) {
+          status.className = 'q-status-tag';
+          status.textContent = '';
+        }
+      }
+    }
+
+    function countCompletedQuestions() {
+      let done = 0;
+      PART1_QUESTIONS.forEach(function (q) {
+        if (typeof appState.p1Answers[q.id] === 'number') done++;
+      });
+      PART2_QUESTIONS.forEach(function (q) {
+        const obj = appState.p2Answers[q.id];
+        if (obj && ['a', 'b', 'c', 'd'].every(function (k) { return typeof obj[k] === 'boolean'; })) {
+          done++;
+        }
+      });
+      PART3_QUESTIONS.forEach(function (q) {
+        const val = appState.p3Answers[q.id];
+        if (typeof val === 'string' && val.trim() !== '') done++;
+      });
+      return done;
+    }
+
+    function updateProgressUI() {
+      const total = PART1_QUESTIONS.length + PART2_QUESTIONS.length + PART3_QUESTIONS.length;
+      const done = countCompletedQuestions();
+      const pct = Math.round((done / total) * 100);
+
+      const countEl = document.getElementById('progress-count');
+      const pctEl = document.getElementById('progress-percent');
+      const fillEl = document.getElementById('progress-fill');
+      const roleEl = document.getElementById('progress-bar-role');
+      const dockEl = document.getElementById('dock-progress-text');
+
+      if (countEl) countEl.textContent = `${done}/${total} câu`;
+      if (pctEl) pctEl.textContent = `${pct}%`;
+      if (fillEl) fillEl.style.width = `${pct}%`;
+      if (roleEl) roleEl.setAttribute('aria-valuenow', String(pct));
+      if (dockEl) dockEl.textContent = appState.submitted ? `Đã nộp bài (${done}/${total} câu)` : `Đã làm ${done}/${total} câu`;
+    }
+
+    // =========================================================================
+    // TIMER
+    // =========================================================================
+    function formatTimer(seconds) {
+      const mins = Math.floor(seconds / 60);
+      const secs = seconds % 60;
+      const mm = mins < 10 ? `0${mins}` : `${mins}`;
+      const ss = secs < 10 ? `0${secs}` : `${secs}`;
+      return `${mm}:${ss}`;
+    }
+
+    function updateTimerDisplay() {
+      const el = document.getElementById('timer-display');
+      if (el) el.textContent = formatTimer(appState.elapsedSeconds);
+    }
+
+    function startTimer() {
+      stopTimer();
+      if (appState.submitted) return;
+      timerIntervalId = setInterval(function () {
+        if (!appState.submitted) {
+          appState.elapsedSeconds += 1;
+          updateTimerDisplay();
+          if (appState.elapsedSeconds % 10 === 0) {
+            saveState();
+          }
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (timerIntervalId !== null) {
+        clearInterval(timerIntervalId);
+        timerIntervalId = null;
+      }
+    }
+
+    // =========================================================================
+    // PROGRESS CHECK (AMBER HIGHLIGHTING)
+    // =========================================================================
+    function checkProgress() {
+      if (appState.submitted) {
+        showBanner('warning', 'Bài thi đã được nộp', 'Bạn đang ở chế độ xem kết quả. Nhấn "Làm lại" nếu muốn thực hiện lượt làm bài mới.');
+        return;
+      }
+
+      const missing = [];
+
+      PART1_QUESTIONS.forEach(function (q) {
+        const answered = typeof appState.p1Answers[q.id] === 'number';
+        const card = document.getElementById(`qcard-${q.id}`);
+        const status = document.getElementById(`status-${q.id}`);
+        if (!answered) {
+          missing.push({ id: q.id, label: `P1 - Câu ${q.num}` });
+          if (card) card.classList.add('is-unanswered-warn');
+          if (status) {
+            status.className = 'q-status-tag show warn';
+            status.textContent = 'Chưa chọn đáp án';
+          }
+        } else {
+          clearQuestionWarning(q.id);
+        }
+      });
+
+      PART2_QUESTIONS.forEach(function (q) {
+        const obj = appState.p2Answers[q.id] || {};
+        const missingKeys = ['a', 'b', 'c', 'd'].filter(function (k) { return typeof obj[k] !== 'boolean'; });
+        const card = document.getElementById(`qcard-${q.id}`);
+        const status = document.getElementById(`status-${q.id}`);
+
+        ['a', 'b', 'c', 'd'].forEach(function (k) {
+          const row = document.getElementById(`tfrow-${q.id}-${k}`);
+          if (row) row.classList.toggle('is-warn', typeof obj[k] !== 'boolean');
+        });
+
+        if (missingKeys.length > 0) {
+          missing.push({ id: q.id, label: `P2 - Câu ${q.num} (ý ${missingKeys.join(', ')})` });
+          if (card) card.classList.add('is-unanswered-warn');
+          if (status) {
+            status.className = 'q-status-tag show warn';
+            status.textContent = `Thiếu ý ${missingKeys.join(', ')}`;
+          }
+        } else {
+          clearQuestionWarning(q.id);
+        }
+      });
+
+      PART3_QUESTIONS.forEach(function (q) {
+        const val = appState.p3Answers[q.id];
+        const answered = typeof val === 'string' && val.trim() !== '';
+        const card = document.getElementById(`qcard-${q.id}`);
+        const status = document.getElementById(`status-${q.id}`);
+        if (!answered) {
+          missing.push({ id: q.id, label: `P3 - Câu ${q.num}` });
+          if (card) card.classList.add('is-unanswered-warn');
+          if (status) {
+            status.className = 'q-status-tag show warn';
+            status.textContent = 'Chưa nhập đáp số';
+          }
+        } else {
+          clearQuestionWarning(q.id);
+        }
+      });
+
+      if (missing.length === 0) {
+        showBanner('warning', 'Hoàn tất kiểm tra: Đã làm 28/28 câu!', 'Tất cả các câu hỏi đều đã được điền đáp án. Hãy kiểm tra lại Họ tên, Lớp rồi nhấn "Nộp bài".');
+      } else {
+        const chipsHtml = missing.map(function (m) {
+          return `<button type="button" class="missing-chip" onclick="jumpToQuestion('${m.id}')">${m.label}</button>`;
+        }).join('');
+        showBanner('warning', `Còn ${missing.length} câu chưa hoàn thành (đã đánh dấu màu hổ phách):`, `<div class="missing-chips">${chipsHtml}</div>`);
+        jumpToQuestion(missing[0].id);
+      }
+    }
+
+    function jumpToQuestion(qId) {
+      const card = document.getElementById(`qcard-${qId}`);
+      if (card) {
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    function showBanner(type, title, bodyHtml) {
+      const banner = document.getElementById('status-banner');
+      const content = document.getElementById('status-banner-content');
+      if (!banner || !content) return;
+      banner.className = `status-banner is-visible ${type === 'error' ? 'is-error' : 'is-warning'}`;
+      content.innerHTML = `<p class="status-banner-title">${title}</p><div>${bodyHtml}</div>`;
+    }
+
+    function hideBanner() {
+      const banner = document.getElementById('status-banner');
+      if (banner) banner.className = 'status-banner';
+    }
+
+    // =========================================================================
+    // GRADING & SUBMIT
+    // =========================================================================
+    function parseStudentNumber(raw) {
+      if (typeof raw !== 'string') return NaN;
+      const cleaned = raw.trim().replace(/\s+/g, '').replace(',', '.');
+      if (!cleaned) return NaN;
+      if (!/^[+-]?\d+(\.\d+)?$/.test(cleaned)) return NaN;
+      return Number(cleaned);
+    }
+
+    function getAcademicRank(score) {
+      if (score >= 9.0) return { label: `Xuất sắc`, cls: `rank-excellent` };
+      if (score >= 8.0) return { label: `Giỏi`, cls: `rank-good` };
+      if (score >= 6.5) return { label: `Khá`, cls: `rank-fair` };
+      if (score >= 5.0) return { label: `Trung bình`, cls: `rank-avg` };
+      return { label: `Cần cố gắng`, cls: `rank-weak` };
+    }
+
+    function formatDecimalVi(num, digits) {
+      return num.toFixed(digits).replace('.', ',');
+    }
+
+    function validateStudentInfo() {
+      const nameInput = document.getElementById('student-name');
+      const classInput = document.getElementById('student-class');
+      const errName = document.getElementById('error-name');
+      const errClass = document.getElementById('error-class');
+
+      const nameVal = nameInput ? nameInput.value.trim() : '';
+      const classVal = classInput ? classInput.value.trim() : '';
+
+      let ok = true;
+      if (!nameVal) {
+        ok = false;
+        if (nameInput) nameInput.classList.add('is-error');
+        if (errName) errName.textContent = 'Vui lòng nhập Họ và tên trước khi nộp bài.';
+      }
+      if (!classVal) {
+        ok = false;
+        if (classInput) classInput.classList.add('is-error');
+        if (errClass) errClass.textContent = 'Vui lòng nhập Lớp trước khi nộp bài.';
+      }
+
+      if (!ok) {
+        showBanner('error', 'Thiếu thông tin học sinh bắt buộc', 'Vui lòng điền đầy đủ Họ và tên và Lớp ở đầu trang để hệ thống ghi nhận kết quả.');
+        if (!nameVal && nameInput) {
+          nameInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          nameInput.focus();
+        } else if (classInput) {
+          classInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          classInput.focus();
+        }
+      }
+      return ok;
+    }
+
+    function evaluateQuiz() {
+      const letters = ['A', 'B', 'C', 'D'];
+      let p1Correct = 0;
+      const p1Details = PART1_QUESTIONS.map(function (q) {
+        const chosen = appState.p1Answers[q.id];
+        const isCorrect = chosen === q.correct;
+        if (isCorrect) p1Correct += 1;
+        return {
+          id: q.id,
+          num: q.num,
+          chosenLabel: typeof chosen === 'number' ? letters[chosen] : `Chưa chọn`,
+          correctLabel: letters[q.correct],
+          isCorrect: isCorrect,
+          points: isCorrect ? 0.25 : 0
+        };
+      });
+      const p1Score = p1Correct * 0.25;
+
+      // Part 2 scoring per Ministry of Education Vietnam rule: 1->0.1, 2->0.25, 3->0.5, 4->1.0
+      const p2TierMap = { 0: 0, 1: 0.1, 2: 0.25, 3: 0.5, 4: 1.0 };
+      let p2Score = 0;
+      let p2SubCorrectTotal = 0;
+      let p2FullQuestions = 0;
+      const p2Details = PART2_QUESTIONS.map(function (q) {
+        const userObj = appState.p2Answers[q.id] || {};
+        let subCorrectCount = 0;
+        const subDetails = q.statements.map(function (st) {
+          const uVal = userObj[st.key];
+          const hasAns = typeof uVal === 'boolean';
+          const isOk = hasAns && uVal === st.correct;
+          if (isOk) subCorrectCount += 1;
+          return {
+            key: st.key,
+            userText: hasAns ? (uVal ? `Đúng` : `Sai`) : `Chưa chọn`,
+            correctText: st.correct ? `Đúng` : `Sai`,
+            isCorrect: isOk
+          };
+        });
+        const qPoints = p2TierMap[subCorrectCount] || 0;
+        p2Score += qPoints;
+        p2SubCorrectTotal += subCorrectCount;
+        if (subCorrectCount === 4) p2FullQuestions += 1;
+        return {
+          id: q.id,
+          num: q.num,
+          subCorrectCount: subCorrectCount,
+          points: qPoints,
+          subDetails: subDetails
+        };
+      });
+
+      let p3Correct = 0;
+      const p3Details = PART3_QUESTIONS.map(function (q) {
+        const raw = (appState.p3Answers[q.id] || '').trim();
+        const parsed = parseStudentNumber(raw);
+        const isCorrect = !Number.isNaN(parsed) && q.acceptedValues.some(function (target) {
+          return Math.abs(parsed - target) <= q.tolerance;
+        });
+        if (isCorrect) p3Correct += 1;
+        return {
+          id: q.id,
+          num: q.num,
+          rawInput: raw || `Chưa nhập`,
+          displayAnswer: `${q.displayAnswer} ${q.unit}`,
+          isCorrect: isCorrect,
+          points: isCorrect ? 0.25 : 0
+        };
+      });
+      const p3Score = p3Correct * 0.25;
+
+      const rawTotal = p1Score + p2Score + p3Score;
+      const finalScore = Math.round(rawTotal * 10) / 10;
+      const rank = getAcademicRank(finalScore);
+
+      return {
+        p1Correct: p1Correct,
+        p1Score: p1Score,
+        p1Details: p1Details,
+        p2SubCorrectTotal: p2SubCorrectTotal,
+        p2FullQuestions: p2FullQuestions,
+        p2Score: p2Score,
+        p2Details: p2Details,
+        p3Correct: p3Correct,
+        p3Score: p3Score,
+        p3Details: p3Details,
+        fullCorrectCount: p1Correct + p2FullQuestions + p3Correct,
+        rawTotal: rawTotal,
+        finalScore: finalScore,
+        rank: rank
+      };
+    }
+
+    function submitQuiz() {
+      if (appState.submitted) return;
+      if (!validateStudentInfo()) return;
+
+      hideBanner();
+      stopTimer();
+
+      const now = new Date();
+      appState.submitted = true;
+      appState.submittedAt = now.toLocaleString('vi-VN', {
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric'
+      });
+
+      const evaluation = evaluateQuiz();
+      appState.lastEvaluation = evaluation;
+
+      applySubmittedVisuals(evaluation);
+      saveState();
+
+      const summary = document.getElementById('result-summary');
+      if (summary) summary.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function applySubmittedVisuals(evaluation) {
+      // Lock student inputs & controls
+      const nameInput = document.getElementById('student-name');
+      const classInput = document.getElementById('student-class');
+      if (nameInput) nameInput.disabled = true;
+      if (classInput) classInput.disabled = true;
+
+      const btnSubmit = document.getElementById('btn-submit');
+      const btnCheck = document.getElementById('btn-check');
+      const btnExport = document.getElementById('btn-export');
+      if (btnSubmit) btnSubmit.disabled = true;
+      if (btnCheck) btnCheck.disabled = true;
+      if (btnExport) btnExport.disabled = false;
+
+      // Render Summary Card
+      const summary = document.getElementById('result-summary');
+      if (summary) summary.classList.add('is-visible');
+
+      const elScore = document.getElementById('res-total-score');
+      const elStudent = document.getElementById('res-student-line');
+      const elRank = document.getElementById('res-rank-badge');
+      const elTime = document.getElementById('res-time');
+      const elTs = document.getElementById('res-timestamp');
+      const elP1 = document.getElementById('res-p1-stat');
+      const elP2 = document.getElementById('res-p2-stat');
+      const elP3 = document.getElementById('res-p3-stat');
+      const elFull = document.getElementById('res-full-correct');
+
+      if (elScore) elScore.textContent = formatDecimalVi(evaluation.finalScore, 1);
+      if (elStudent) elStudent.textContent = `${appState.studentName.trim()} — Lớp ${appState.studentClass.trim()}`;
+      if (elRank) {
+        elRank.textContent = `Xếp loại: ${evaluation.rank.label}`;
+        elRank.className = `rank-badge ${evaluation.rank.cls}`;
+      }
+      if (elTime) elTime.textContent = formatTimer(appState.elapsedSeconds);
+      if (elTs) elTs.textContent = appState.submittedAt;
+      if (elP1) elP1.textContent = `${evaluation.p1Correct}/18 câu (${formatDecimalVi(evaluation.p1Score, 2)} đ)`;
+      if (elP2) elP2.textContent = `${evaluation.p2SubCorrectTotal}/16 ý (${formatDecimalVi(evaluation.p2Score, 2)} đ)`;
+      if (elP3) elP3.textContent = `${evaluation.p3Correct}/6 câu (${formatDecimalVi(evaluation.p3Score, 2)} đ)`;
+      if (elFull) elFull.textContent = `${evaluation.fullCorrectCount}/28 câu`;
+
+      // Apply Question-level Visuals: Part 1
+      const letters = ['A', 'B', 'C', 'D'];
+      PART1_QUESTIONS.forEach(function (q) {
+        const chosen = appState.p1Answers[q.id];
+        const isCorrect = chosen === q.correct;
+        const card = document.getElementById(`qcard-${q.id}`);
+        const status = document.getElementById(`status-${q.id}`);
+        const exp = document.getElementById(`exp-${q.id}`);
+
+        if (card) {
+          card.classList.remove('is-unanswered-warn');
+          card.classList.add(isCorrect ? 'is-correct' : 'is-incorrect');
+        }
+        if (status) {
+          status.className = `q-status-tag show ${isCorrect ? 'correct' : 'incorrect'}`;
+          status.textContent = isCorrect ? 'Đúng (+0,25 đ)' : `Sai (Đáp án: ${letters[q.correct]})`;
+        }
+        for (let i = 0; i < 4; i++) {
+          const inp = document.getElementById(`opt-${q.id}-${i}`);
+          const optCard = document.getElementById(`card-${q.id}-${i}`);
+          if (inp) inp.disabled = true;
+          if (optCard) {
+            optCard.classList.add('is-locked');
+            if (i === q.correct) optCard.classList.add('eval-correct');
+            else if (i === chosen && !isCorrect) optCard.classList.add('eval-wrong');
+          }
+        }
+        if (exp) {
+          exp.className = `explanation-box is-visible ${isCorrect ? 'is-correct' : 'is-incorrect'}`;
+          exp.innerHTML = `
+            <div class="explanation-title">${isCorrect ? 'Chính xác!' : `Chưa chính xác — Đáp án đúng là ${letters[q.correct]}.`}</div>
+            <div>${q.explanation}</div>
+          `;
+        }
+      });
+
+      // Apply Visuals: Part 2
+      PART2_QUESTIONS.forEach(function (q, idx) {
+        const detail = evaluation.p2Details[idx];
+        const userObj = appState.p2Answers[q.id] || {};
+        const card = document.getElementById(`qcard-${q.id}`);
+        const status = document.getElementById(`status-${q.id}`);
+        const exp = document.getElementById(`exp-${q.id}`);
+
+        const cardCls = detail.subCorrectCount === 4 ? 'is-correct' : (detail.subCorrectCount === 0 ? 'is-incorrect' : 'is-partial');
+        const statusCls = detail.subCorrectCount === 4 ? 'correct' : (detail.subCorrectCount === 0 ? 'incorrect' : 'warn');
+
+        if (card) {
+          card.classList.remove('is-unanswered-warn');
+          card.classList.add(cardCls);
+        }
+        if (status) {
+          status.className = `q-status-tag show ${statusCls}`;
+          status.textContent = `Đúng ${detail.subCorrectCount}/4 ý (+${formatDecimalVi(detail.points, 2)} đ)`;
+        }
+
+        const expItems = [];
+        q.statements.forEach(function (st) {
+          const uVal = userObj[st.key];
+          const isOk = typeof uVal === 'boolean' && uVal === st.correct;
+          const row = document.getElementById(`tfrow-${q.id}-${st.key}`);
+          if (row) {
+            row.classList.remove('is-warn');
+            row.classList.add(isOk ? 'eval-correct' : 'eval-wrong');
+          }
+          const tInp = document.getElementById(`tf-${q.id}-${st.key}-true`);
+          const fInp = document.getElementById(`tf-${q.id}-${st.key}-false`);
+          const tPill = document.getElementById(`tfpill-${q.id}-${st.key}-true`);
+          const fPill = document.getElementById(`tfpill-${q.id}-${st.key}-false`);
+          if (tInp) tInp.disabled = true;
+          if (fInp) fInp.disabled = true;
+          if (tPill) tPill.classList.add('is-locked');
+          if (fPill) fPill.classList.add('is-locked');
+
+          if (st.correct && tPill) tPill.classList.add('eval-correct');
+          if (!st.correct && fPill) fPill.classList.add('eval-correct');
+          if (typeof uVal === 'boolean' && !isOk) {
+            const wrongPill = uVal ? tPill : fPill;
+            if (wrongPill) wrongPill.classList.add('eval-wrong');
+          }
+
+          expItems.push(`<div><strong>Ý ${st.key})</strong> ${st.explain}</div>`);
+        });
+
+        if (exp) {
+          exp.className = `explanation-box is-visible ${cardCls}`;
+          exp.innerHTML = `
+            <div class="explanation-title">Giải thích chi tiết (${detail.subCorrectCount}/4 ý đúng):</div>
+            ${expItems.join('')}
+          `;
+        }
+      });
+
+      // Apply Visuals: Part 3
+      PART3_QUESTIONS.forEach(function (q, idx) {
+        const detail = evaluation.p3Details[idx];
+        const card = document.getElementById(`qcard-${q.id}`);
+        const status = document.getElementById(`status-${q.id}`);
+        const inp = document.getElementById(`input-${q.id}`);
+        const exp = document.getElementById(`exp-${q.id}`);
+
+        if (card) {
+          card.classList.remove('is-unanswered-warn');
+          card.classList.add(detail.isCorrect ? 'is-correct' : 'is-incorrect');
+        }
+        if (status) {
+          status.className = `q-status-tag show ${detail.isCorrect ? 'correct' : 'incorrect'}`;
+          status.textContent = detail.isCorrect ? 'Đúng (+0,25 đ)' : `Sai (Đáp số: ${q.displayAnswer} ${q.unit})`;
+        }
+        if (inp) {
+          inp.disabled = true;
+          inp.classList.add(detail.isCorrect ? 'eval-correct' : 'eval-wrong');
+        }
+        if (exp) {
+          exp.className = `explanation-box is-visible ${detail.isCorrect ? 'is-correct' : 'is-incorrect'}`;
+          exp.innerHTML = `
+            <div class="explanation-title">${detail.isCorrect ? 'Chính xác!' : `Chưa chính xác — Đáp án đúng: ${q.displayAnswer} ${q.unit}`}</div>
+            <div>${q.explanation}</div>
+          `;
+        }
+      });
+
+      updateProgressUI();
+    }
+
+    // =========================================================================
+    // RESET FLOW (CUSTOM INLINE DIALOG, NO window.confirm)
+    // =========================================================================
+    function requestReset() {
+      const done = countCompletedQuestions();
+      if (appState.submitted || done > 0) {
+        const dialog = document.getElementById('reset-dialog');
+        const desc = document.getElementById('reset-dialog-desc');
+        if (desc) {
+          desc.textContent = appState.submitted
+            ? 'Bài thi đã được chấm điểm. Xác nhận làm lại sẽ xóa toàn bộ đáp án, bảng điểm và đặt lại đồng hồ về 00:00.'
+            : `Bạn đã hoàn thành ${done} câu hỏi. Xác nhận làm lại sẽ xóa toàn bộ đáp án hiện tại và đặt lại đồng hồ về 00:00.`;
+        }
+        if (dialog) dialog.classList.add('is-open');
+      } else {
+        confirmReset();
+      }
+    }
+
+    function closeResetDialog() {
+      const dialog = document.getElementById('reset-dialog');
+      if (dialog) dialog.classList.remove('is-open');
+    }
+
+    function confirmReset() {
+      closeResetDialog();
+      stopTimer();
+
+      appState.p1Answers = {};
+      appState.p2Answers = {};
+      appState.p3Answers = {};
+      appState.elapsedSeconds = 0;
+      appState.submitted = false;
+      appState.submittedAt = '';
+      appState.lastEvaluation = null;
+
+      hideBanner();
+
+      const summary = document.getElementById('result-summary');
+      if (summary) summary.classList.remove('is-visible');
+
+      const nameInput = document.getElementById('student-name');
+      const classInput = document.getElementById('student-class');
+      if (nameInput) {
+        nameInput.disabled = false;
+        nameInput.classList.remove('is-error');
+      }
+      if (classInput) {
+        classInput.disabled = false;
+        classInput.classList.remove('is-error');
+      }
+      const errN = document.getElementById('error-name');
+      const errC = document.getElementById('error-class');
+      if (errN) errN.textContent = '';
+      if (errC) errC.textContent = '';
+
+      const btnSubmit = document.getElementById('btn-submit');
+      const btnCheck = document.getElementById('btn-check');
+      const btnExport = document.getElementById('btn-export');
+      if (btnSubmit) btnSubmit.disabled = false;
+      if (btnCheck) btnCheck.disabled = false;
+      if (btnExport) btnExport.disabled = true;
+
+      renderAllQuestions();
+      updateTimerDisplay();
+      updateProgressUI();
+      startTimer();
+      saveState();
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // EXPORT RESULT (.TXT WITH UTF-8 BOM)
+    // =========================================================================
+    function buildExportReportText() {
+      const ev = appState.lastEvaluation || evaluateQuiz();
+      const lines = [];
+      lines.push(`====================================================================`);
+      lines.push(`BÁO CÁO KẾT QUẢ ÔN TẬP & KIỂM TRA HỌC KÌ I — MÔN VẬT LÍ 11`);
+      lines.push(`Chủ đề: Dao động cơ & Sóng cơ - Sóng điện từ`);
+      lines.push(`====================================================================`);
+      lines.push(`Họ và tên học sinh : ${appState.studentName.trim()}`);
+      lines.push(`Lớp                : ${appState.studentClass.trim()}`);
+      lines.push(`Ngày giờ nộp bài   : ${appState.submittedAt}`);
+      lines.push(`Thời gian làm bài  : ${formatTimer(appState.elapsedSeconds)}`);
+      lines.push(`--------------------------------------------------------------------`);
+      lines.push(`ĐIỂM TỔNG KẾT      : ${formatDecimalVi(ev.finalScore, 1)} / 10,0 điểm`);
+      lines.push(`XẾP LOẠI HỌC LỰC   : ${ev.rank.label}`);
+      lines.push(`- Phần 1 (18 câu)  : Đúng ${ev.p1Correct}/18 câu (${formatDecimalVi(ev.p1Score, 2)} điểm)`);
+      lines.push(`- Phần 2 (4 câu)   : Đúng ${ev.p2SubCorrectTotal}/16 ý (${formatDecimalVi(ev.p2Score, 2)} điểm)`);
+      lines.push(`- Phần 3 (6 câu)   : Đúng ${ev.p3Correct}/6 câu (${formatDecimalVi(ev.p3Score, 2)} điểm)`);
+      lines.push(`====================================================================`);
+      lines.push(``);
+      lines.push(`CHI TIẾT BÀI LÀM TỪNG CÂU:`);
+      lines.push(``);
+      lines.push(`[PHẦN 1: TRẮC NGHIỆM NHIỀU LỰA CHỌN]`);
+      ev.p1Details.forEach(function (d) {
+        const mark = d.isCorrect ? `ĐÚNG (+0,25đ)` : `SAI (0đ)`;
+        lines.push(`  Câu ${d.num}: Chọn [${d.chosenLabel}] | Đáp án đúng [${d.correctLabel}] -> ${mark}`);
+      });
+
+      lines.push(``);
+      lines.push(`[PHẦN 2: TRẮC NGHIỆM ĐÚNG / SAI]`);
+      ev.p2Details.forEach(function (d) {
+        lines.push(`  Câu ${d.num} (Đúng ${d.subCorrectCount}/4 ý -> +${formatDecimalVi(d.points, 2)}đ):`);
+        d.subDetails.forEach(function (s) {
+          const mark = s.isCorrect ? `ĐÚNG` : `SAI`;
+          lines.push(`    - Ý ${s.key}): Chọn [${s.userText}] | Đáp án [${s.correctText}] -> ${mark}`);
+        });
+      });
+
+      lines.push(``);
+      lines.push(`[PHẦN 3: CÂU TRẢ LỜI NGẮN & TÌNH HUỐNG THỰC TẾ]`);
+      ev.p3Details.forEach(function (d) {
+        const mark = d.isCorrect ? `ĐÚNG (+0,25đ)` : `SAI (0đ)`;
+        lines.push(`  Câu ${d.num}: Nhập [${d.rawInput}] | Đáp án chuẩn [${d.displayAnswer}] -> ${mark}`);
+      });
+      lines.push(`====================================================================`);
+
+      return '\uFEFF' + lines.join('\r\n');
+    }
+
+    function exportResultTxt() {
+      if (!appState.submitted) {
+        showBanner('warning', 'Chưa thể xuất kết quả', 'Bạn cần hoàn thành và nhấn "Nộp bài" trước khi tải tệp kết quả (.txt).');
+        return;
+      }
+
+      const content = buildExportReportText();
+      const safeName = (appState.studentName.trim() || 'HocSinh')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-zA-Z0-9_-]+/g, '_');
+      const safeClass = (appState.studentClass.trim() || '11')
+        .replace(/[^a-zA-Z0-9_-]+/g, '_');
+      const filename = `KetQua_VatLi11_HKI_${safeName}_${safeClass}.txt`;
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: filename
+        });
+      }
+
+      // Offline browser fallback (only executes when notebookAppApi is absent or user opens HTML directly offline)
+      if (!window.notebookAppApi || typeof window.notebookAppApi.triggerFileDownload !== 'function') {
+        const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      }
+    }
+
+    // =========================================================================
+    // SHIM STATE PERSISTENCE & INITIALIZATION
+    // =========================================================================
+    async function saveState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Ignore transient persistence errors silently
+        }
+      }
+    }
+
+    function restoreUIFromState(saved) {
+      if (!saved || typeof saved !== 'object') return;
+      appState.studentName = typeof saved.studentName === 'string' ? saved.studentName : '';
+      appState.studentClass = typeof saved.studentClass === 'string' ? saved.studentClass : '';
+      appState.p1Answers = saved.p1Answers && typeof saved.p1Answers === 'object' ? saved.p1Answers : {};
+      appState.p2Answers = saved.p2Answers && typeof saved.p2Answers === 'object' ? saved.p2Answers : {};
+      appState.p3Answers = saved.p3Answers && typeof saved.p3Answers === 'object' ? saved.p3Answers : {};
+      appState.elapsedSeconds = typeof saved.elapsedSeconds === 'number' ? saved.elapsedSeconds : 0;
+      appState.submitted = Boolean(saved.submitted);
+      appState.submittedAt = typeof saved.submittedAt === 'string' ? saved.submittedAt : '';
+      appState.lastEvaluation = saved.lastEvaluation || null;
+
+      const nameInput = document.getElementById('student-name');
+      const classInput = document.getElementById('student-class');
+      if (nameInput) nameInput.value = appState.studentName;
+      if (classInput) classInput.value = appState.studentClass;
+
+      // Restore Part 1 selections
+      PART1_QUESTIONS.forEach(function (q) {
+        const idx = appState.p1Answers[q.id];
+        if (typeof idx === 'number') {
+          const radio = document.getElementById(`opt-${q.id}-${idx}`);
+          const card = document.getElementById(`card-${q.id}-${idx}`);
+          if (radio) radio.checked = true;
+          if (card) card.classList.add('is-selected');
+        }
+      });
+
+      // Restore Part 2 selections
+      PART2_QUESTIONS.forEach(function (q) {
+        const obj = appState.p2Answers[q.id];
+        if (!obj) return;
+        q.statements.forEach(function (st) {
+          if (typeof obj[st.key] === 'boolean') {
+            const valStr = obj[st.key] ? 'true' : 'false';
+            const radio = document.getElementById(`tf-${q.id}-${st.key}-${valStr}`);
+            const pill = document.getElementById(`tfpill-${q.id}-${st.key}-${valStr}`);
+            if (radio) radio.checked = true;
+            if (pill) pill.classList.add('is-selected');
+          }
+        });
+      });
+
+      // Restore Part 3 inputs
+      PART3_QUESTIONS.forEach(function (q) {
+        const val = appState.p3Answers[q.id];
+        if (typeof val === 'string') {
+          const inp = document.getElementById(`input-${q.id}`);
+          if (inp) inp.value = val;
+        }
+      });
+
+      if (appState.submitted) {
+        const ev = appState.lastEvaluation || evaluateQuiz();
+        appState.lastEvaluation = ev;
+        applySubmittedVisuals(ev);
+      }
+    }
+
+    async function initApp() {
+      renderAllQuestions();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) {
+            restoreUIFromState(saved);
+          }
+        } catch (err) {
+          // Proceed with fresh state
+        }
+      }
+
+      updateTimerDisplay();
+      updateProgressUI();
+
+      if (!appState.submitted) {
+        startTimer();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
